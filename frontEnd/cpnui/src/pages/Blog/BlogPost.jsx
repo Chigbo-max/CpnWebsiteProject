@@ -15,7 +15,6 @@ function BlogPost() {
     const [showShareOptions, setShowShareOptions] = useState(false);
     const { data, isLoading, isError, error } = useGetBlogBySlugQuery(slug);
     const post = data?._doc ?? data;
-    console.log('post', post);
     const serverDown = isError && (error?.message === 'Failed to fetch' || error?.message === 'NetworkError when attempting to fetch resource.');
 
     const shareUrl = window.location.href;
