@@ -133,7 +133,7 @@ const UserManagement = () => {
             <p className="text-2xl font-bold">{stats.totalUsers}</p>
           </div>
           <div className="bg-white p-4 shadow rounded-lg">
-            <h3 className="text-gray-500">Today's Joiners</h3>
+            <h3 className="text-gray-500">Joiners Today</h3>
             <p className="text-2xl font-bold">{stats.todayUsers}</p>
           </div>
           <div className="bg-white p-4 shadow rounded-lg">

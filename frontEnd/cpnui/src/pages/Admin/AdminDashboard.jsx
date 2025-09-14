@@ -207,7 +207,7 @@ function AdminDashboard() {
         };
 
       } catch (error) {
-        console.error(" ");
+        console.error("", error);
         // console.error('WebSocket creation error:', error);
       }
     }
