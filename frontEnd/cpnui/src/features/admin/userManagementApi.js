@@ -36,6 +36,11 @@ export const userManagementApi = createApi({
         method: 'GET',
         responseHandler: (response) => response.blob(),
       }),
+      transformResponse: (response) => {
+    // Instead of keeping Blob in Redux, return a safe string
+    return window.URL.createObjectURL(response);
+      },
+      keepUnusedDataFor: 0,
     }),
     updateUser: builder.mutation({
       query: ({ id, ...body }) => ({
@@ -66,7 +71,7 @@ export const userManagementApi = createApi({
 export const {
   useGetUsersQuery,
   useGetUserStatsQuery,
-  useExportUsersPdfQuery,
+  useLazyExportUsersPdfQuery,
   useUpdateUserMutation,
   useDeleteUserMutation,
 } = userManagementApi;

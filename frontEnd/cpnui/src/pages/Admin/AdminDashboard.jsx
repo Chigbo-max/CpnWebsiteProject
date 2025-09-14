@@ -159,14 +159,14 @@ function AdminDashboard() {
         wsUrl = `${protocol}://${window.location.host}`;
       }
 
-      console.log('Connecting to WebSocket:', wsUrl);
+      // console.log('Connecting to WebSocket:', wsUrl);
       
       try {
         const ws = new WebSocket(wsUrl);
         wsRef.current = ws;
 
         ws.onopen = () => {
-          console.log('WebSocket connected successfully');
+          // console.log('WebSocket connected successfully');
           reconnectAttemptsRef.current = 0;
         };
 
@@ -202,11 +202,13 @@ function AdminDashboard() {
         };
 
         ws.onerror = (error) => {
-          console.error('WebSocket error:', error);
+          console.error("", error);
+          // console.error('WebSocket error:', error);
         };
 
       } catch (error) {
-        console.error('WebSocket creation error:', error);
+        console.error("", error);
+        // console.error('WebSocket creation error:', error);
       }
     }
 
