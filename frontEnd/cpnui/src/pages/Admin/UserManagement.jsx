@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import {
   useGetUsersQuery,
   useGetUserStatsQuery,
   useUpdateUserMutation,
   useDeleteUserMutation,
-  useExportUsersPdfQuery,
+  useLazyExportUsersPdfQuery,
 } from "../../features/admin/userManagementApi";
 import { toast } from "sonner";
 import { Loader2, Pencil, Trash2, FileDown } from "lucide-react";
@@ -14,13 +14,16 @@ const UserManagement = () => {
   const { data: stats } = useGetUserStatsQuery();
   const [updateUser] = useUpdateUserMutation();
   const [deleteUser] = useDeleteUserMutation();
-  const { refetch: exportUsersPdf } = useExportUsersPdfQuery(undefined, {
-    skip: true,
-  });
+  const { triggerExport} = useLazyExportUsersPdfQuery();
 
   const [editingUser, setEditingUser] = useState(null);
   const [formData, setFormData] = useState({});
-  const [deleteTarget, setDeleteTarget] = useState(null); // store user id for delete modal
+  const [deleteTarget, setDeleteTarget] = useState(null);
+
+  // --- Search + Pagination state ---
+  const [searchTerm, setSearchTerm] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const rowsPerPage = 10;
 
   const handleEdit = (user) => {
     setEditingUser(user);
@@ -57,7 +60,7 @@ const UserManagement = () => {
 
   const handleExport = async () => {
     try {
-      const blob = await exportUsersPdf().unwrap();
+      const blob = await triggerExport().unwrap();
       const url = window.URL.createObjectURL(new Blob([blob]));
       const link = document.createElement("a");
       link.href = url;
@@ -83,6 +86,31 @@ const UserManagement = () => {
     return "-";
   };
 
+  // --- Filter users based on search term ---
+  const filteredUsers = useMemo(() => {
+    if (!data?.users) return [];
+    return data.users.filter((user) => {
+      const search = searchTerm.toLowerCase();
+      return (
+        user.firstName?.toLowerCase().includes(search) ||
+        user.lastName?.toLowerCase().includes(search) ||
+        user.email?.toLowerCase().includes(search) ||
+        user.whatsapp?.toLowerCase().includes(search) ||
+        user.nationality?.toLowerCase().includes(search) ||
+        user.state?.toLowerCase().includes(search) ||
+        user.industry?.toLowerCase().includes(search) ||
+        user.occupation?.toLowerCase().includes(search)
+      );
+    });
+  }, [data?.users, searchTerm]);
+
+  // --- Pagination logic ---
+  const totalPages = Math.ceil(filteredUsers.length / rowsPerPage);
+  const paginatedUsers = useMemo(() => {
+    const startIndex = (currentPage - 1) * rowsPerPage;
+    return filteredUsers.slice(startIndex, startIndex + rowsPerPage);
+  }, [filteredUsers, currentPage]);
+
   if (isLoading) {
     return (
       <div className="flex justify-center items-center py-20">
@@ -101,16 +129,16 @@ const UserManagement = () => {
       {stats && (
         <div className="grid grid-cols-3 gap-6">
           <div className="bg-white p-4 shadow rounded-lg">
-            <h3 className="text-gray-500">Total Users</h3>
+            <h3 className="text-gray-500">Total Joiners</h3>
             <p className="text-2xl font-bold">{stats.totalUsers}</p>
           </div>
           <div className="bg-white p-4 shadow rounded-lg">
-            <h3 className="text-gray-500">Active Users</h3>
-            <p className="text-2xl font-bold">{stats.activeUsers}</p>
+            <h3 className="text-gray-500">Today's Joiners</h3>
+            <p className="text-2xl font-bold">{stats.todayUsers}</p>
           </div>
           <div className="bg-white p-4 shadow rounded-lg">
-            <h3 className="text-gray-500">Inactive Users</h3>
-            <p className="text-2xl font-bold">{stats.inactiveUsers}</p>
+            <h3 className="text-gray-500">Joiners This Week</h3>
+            <p className="text-2xl font-bold">{stats.thisWeekUsers}</p>
           </div>
         </div>
       )}
@@ -118,13 +146,25 @@ const UserManagement = () => {
       {/* Actions */}
       <div className="flex justify-between items-center">
         <h2 className="text-xl font-semibold">Users</h2>
-        <button
-          onClick={handleExport}
-          className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded shadow hover:bg-blue-700"
-        >
-          <FileDown size={18} />
-          Export PDF
-        </button>
+        <div className="flex items-center gap-4">
+          <input
+            type="text"
+            placeholder="Search users..."
+            value={searchTerm}
+            onChange={(e) => {
+              setSearchTerm(e.target.value);
+              setCurrentPage(1); // reset page on search
+            }}
+            className="border rounded px-3 py-2"
+          />
+          <button
+            onClick={handleExport}
+            className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded shadow hover:bg-blue-700"
+          >
+            <FileDown size={18} />
+            Export PDF
+          </button>
+        </div>
       </div>
 
       {/* User Table */}
@@ -144,7 +184,7 @@ const UserManagement = () => {
             </tr>
           </thead>
           <tbody>
-            {data?.users?.map((user) => (
+            {paginatedUsers.map((user) => (
               <tr key={user._id} className="border-t text-sm">
                 <td className="p-3">
                   {user.firstName} {user.lastName}
@@ -172,9 +212,39 @@ const UserManagement = () => {
                 </td>
               </tr>
             ))}
+            {paginatedUsers.length === 0 && (
+              <tr>
+                <td colSpan="9" className="text-center py-4 text-gray-500">
+                  No users found
+                </td>
+              </tr>
+            )}
           </tbody>
         </table>
       </div>
+
+      {/* Pagination Controls */}
+      {totalPages > 1 && (
+        <div className="flex justify-center items-center gap-4 mt-4">
+          <button
+            disabled={currentPage === 1}
+            onClick={() => setCurrentPage((p) => p - 1)}
+            className="px-3 py-1 border rounded disabled:opacity-50"
+          >
+            Prev
+          </button>
+          <span>
+            Page {currentPage} of {totalPages}
+          </span>
+          <button
+            disabled={currentPage === totalPages}
+            onClick={() => setCurrentPage((p) => p + 1)}
+            className="px-3 py-1 border rounded disabled:opacity-50"
+          >
+            Next
+          </button>
+        </div>
+      )}
 
       {/* Edit Modal */}
       {editingUser && (
@@ -287,7 +357,7 @@ const UserManagement = () => {
         </div>
       )}
 
-      {/* Delete Confirmation Modal */}
+{/* Delete Confirmation Modal */}
       {deleteTarget && (
         <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50">
           <div className="bg-white p-6 rounded-lg shadow-md w-full max-w-sm">
