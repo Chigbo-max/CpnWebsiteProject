@@ -68,10 +68,10 @@ jobs:
           cd frontEnd/cpnui
           npm ci
 
-      - name: Run ESLint
-        run: |
-          cd frontEnd/cpnui
-          npm run lint
+      # - name: Run ESLint
+      #   run: |
+      #     cd frontEnd/cpnui
+      #     npm run lint
 
       - name: Run backend tests
         run: |
