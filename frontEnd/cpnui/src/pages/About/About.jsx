@@ -97,7 +97,7 @@ function About() {
           <div className="bg-primary p-8 rounded-xl shadow-lg flex flex-col items-center text-center">
             <Eye className="w-12 h-12 text-accent-600 mb-4" />
             <h3 className="text-2xl font-bold mb-2">Our Vision</h3>
-            <p className="text-lg text-gray-700">Rising ethical professionals who thrive in their industries through practical Bible-based principles.</p>
+            <p className="text-lg text-gray-700">Raising ethical, excellent Christian professionals who will rise, thrive, and take over in their respective industries by practically applying Bible-based principles</p>
           </div>
           <div className="bg-white p-8 rounded-xl shadow-lg flex flex-col items-center text-center">
             <Handshake className="w-12 h-12 text-accent-600 mb-4" />
