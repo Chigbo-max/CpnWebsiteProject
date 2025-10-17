@@ -42,6 +42,7 @@ class EventServiceImpl extends IEventService {
       location_address: event.location_address,
       location_map_url: event.location_map_url,
       virtual_link: event.virtual_link,
+      rsvp: event.rsvp,
       start_time: event.start_time,
       end_time: event.end_time,
       created_by: event.created_by
@@ -93,7 +94,7 @@ class EventServiceImpl extends IEventService {
   async updateEvent(event_id, updates) {
     const allowed = [
       'title','description','image_url','event_type',
-      'location_address','location_map_url','virtual_link',
+      'location_address','location_map_url','virtual_link', 'rsvp',
       'start_time','end_time'
     ];
     const filteredUpdates = {};

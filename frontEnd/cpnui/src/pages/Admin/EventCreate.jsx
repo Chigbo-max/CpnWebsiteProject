@@ -12,6 +12,7 @@ const initialState = {
   location_address: '',
   location_map_url: '',
   virtual_link: '',
+  rsvp: '',
   image: null,
 };
 
@@ -55,6 +56,7 @@ const EventCreate = () => {
       formData.append('start_time', form.start_time);
       formData.append('end_time', form.end_time);
       formData.append('event_type', form.event_type);
+      formData.append('rsvp', form.rsvp);
 
       if (form.event_type === 'physical') {
         formData.append('location_address', form.location_address);
@@ -109,6 +111,10 @@ const EventCreate = () => {
             <option value="virtual">Virtual</option>
           </select>
         </div>
+          <div>
+              <label className="block font-semibold mb-1">Rsvp</label>
+              <input type="url" name="rsvp" value={form.rsvp} onChange={handleChange} className="w-full px-4 py-2 border rounded-lg" />
+          </div>
         {form.event_type === 'physical' ? (
           <>
             <div>

@@ -12,6 +12,7 @@ const initialState = {
   location_address: '',
   location_map_url: '',
   virtual_link: '',
+  rsvp: '',
   image: null,
   image_url: '',
 };
@@ -121,6 +122,10 @@ const EventEdit = () => {
             <input type="datetime-local" name="end_time" value={form.end_time?.slice(0,16)} onChange={handleChange} required className="w-full px-4 py-2 border rounded-lg" />
           </div>
         </div>
+        <div>
+              <label className="block font-semibold mb-1">Rsvp</label>
+              <input type="url" name="rsvp" value={form.rsvp} onChange={handleChange} className="w-full px-4 py-2 border rounded-lg" />
+            </div>
         <div>
           <label className="block font-semibold mb-1">Event Type</label>
           <select name="event_type" value={form.event_type} onChange={handleTypeChange} className="w-full px-4 py-2 border rounded-lg">
