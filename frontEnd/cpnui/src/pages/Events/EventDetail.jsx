@@ -102,6 +102,7 @@ const EventDetail = () => {
               </p>
             </div>
 
+
             <div className="mb-8 p-6 bg-gray-50 rounded-xl">
               {event.event_type === 'physical' ? (
                 <div>
@@ -137,13 +138,38 @@ const EventDetail = () => {
                     {event.virtual_link}
                   </a>
                 </div>
+
               )}
             </div>
+          {event.rsvp && (
+  <div className="mt-6">
+    <a
+      href={event.rsvp}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="block bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white rounded-2xl shadow-lg p-6 sm:p-8 transition-transform transform hover:scale-105 hover:shadow-xl"
+    >
+      <div className="flex items-center justify-between gap-4">
+        <div>
+          <h3 className="text-xl sm:text-2xl font-bold mb-1">
+            RSVP for this Event
+          </h3>
+          <p className="text-sm sm:text-base opacity-90">
+            Secure your spot and let us know you're coming!
+          </p>
+        </div>
+        <div className="text-3xl">
+          <FontAwesomeIcon icon={faCheckCircle} />
+        </div>
+      </div>
+    </a>
+  </div>
+)}
           </div>
         </div>
 
         {/* Registration Section */}
-        {event.title === "Doing Leadership Differently(DLD)" ? null : (
+        {/* {event.title === "Doing Leadership Differently(DLD)" ? null : (
           <div className="bg-white rounded-2xl shadow-xl overflow-hidden">
             <div className="p-6 sm:p-8 lg:p-10">
               {isPast ? (
@@ -273,7 +299,7 @@ const EventDetail = () => {
               )}
             </div>
           </div>
-        )}
+        )} */}
       </div>
     </div>
   );

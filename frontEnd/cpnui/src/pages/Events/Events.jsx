@@ -35,21 +35,26 @@ function Events() {
 
   const now = new Date();
   const upcoming = filtered.filter(ev => {
-  const endTime = new Date(ev.end_time);
-  //compare dates
-  return endTime >= now || endTime.toDateString() === now.toDateString();
+    const startTime = new Date(ev.start_time);
+    return startTime > now;
+  });
+  const current = filtered.filter(ev => {
+    const startTime = new Date(ev.start_time);
+    const endTime = new Date(ev.end_time);
+    return startTime <= now && endTime >= now;
   });
   const past = filtered.filter(ev => {
-  const endTime = new Date(ev.end_time);
-  return endTime < now && endTime.toDateString() !== now.toDateString();
+    const endTime = new Date(ev.end_time);
+    return endTime < now;
   });
 
   // Pagination for upcoming events
-  const totalPages = Math.ceil(upcoming.length / PER_PAGE);
+  const upcomingAndCurrent = [...upcoming, ...current];
+  const totalPages = Math.ceil(upcomingAndCurrent.length / PER_PAGE);
   const paginatedUpcoming = useMemo(() => {
     const start = (page - 1) * PER_PAGE;
-    return upcoming.slice(start, start + PER_PAGE);
-  }, [upcoming, page]);
+    return upcomingAndCurrent.slice(start, start + PER_PAGE);
+  }, [upcomingAndCurrent, page]);
 
   return (
     <div className="w-full">
@@ -124,62 +129,72 @@ function Events() {
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {paginatedUpcoming.map(ev => (
-                  ev.event_id &&(
-                  <motion.div
-                    key={ev.event_id}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
-                    className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 border border-gray-200 overflow-hidden"
-                  >
-                    <Link to={`/events/${ev.event_id}`} className="block">
-                      {ev.image_url ? (
-                        <div className="aspect-video bg-gray-200">
-                          <img 
-                            src={ev.image_url} 
-                            alt={ev.title} 
-                            className="w-full h-full object-cover"
-                            onError={e => { e.target.onerror = null; e.target.src = '/cpnBanner.png'; }}
-                          />
-                        </div>
-                      ) : (
-                        <div className="aspect-video bg-gradient-to-br from-accent-400 to-accent-600 flex items-center justify-center">
-                          <FontAwesomeIcon icon={faCalendarAlt} className="text-4xl text-white" />
-                        </div>
-                      )}
-                      <div className="p-6">
-                        <div className="flex items-center gap-2 mb-3">
-                          <span className={`inline-block px-3 py-1 rounded-full text-xs font-semibold ${new Date(ev.end_time) < new Date() ? 'bg-gray-400 text-white' : 'bg-amber-600 text-white'}`}>{new Date(ev.end_time) < new Date() ? 'Past Event' : 'Upcoming Event'}</span>
-                          <span className={`inline-block px-3 py-1 rounded-full text-xs font-semibold ${
-                            ev.event_type === 'virtual' 
-                              ? 'bg-blue-100 text-blue-800' 
-                              : 'bg-green-100 text-green-800'
-                          }`}>
-                            {ev.event_type === 'virtual' ? 'Virtual' : 'Physical'}
-                          </span>
-                        </div>
-                        <h3 className="text-xl font-bold text-gray-900 mb-3 line-clamp-2">{ev.title}</h3>
-                        <div className="space-y-2 mb-4 text-sm text-gray-600">
-                          <div className="flex items-center gap-2">
-                            <FontAwesomeIcon icon={faClock} className="text-accent-500" />
-                            <span>{new Date(ev.start_time).toLocaleDateString()} at {new Date(ev.start_time).toLocaleTimeString()}</span>
+                  ev.event_id && (
+                    <motion.div
+                      key={ev.event_id}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.5 }}
+                      className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 border border-gray-200 overflow-hidden"
+                    >
+                      <Link to={`/events/${ev.event_id}`} className="block">
+                        {ev.image_url ? (
+                          <div className="aspect-video bg-gray-200">
+                            <img
+                              src={ev.image_url}
+                              alt={ev.title}
+                              className="w-full h-full object-cover"
+                              onError={e => { e.target.onerror = null; e.target.src = '/cpnBanner.png'; }}
+                            />
                           </div>
-                          {ev.location_address && (
+                        ) : (
+                          <div className="aspect-video bg-gradient-to-br from-accent-400 to-accent-600 flex items-center justify-center">
+                            <FontAwesomeIcon icon={faCalendarAlt} className="text-4xl text-white" />
+                          </div>
+                        )}
+                        <div className="p-6">
+                          <div className="flex items-center gap-2 mb-3">
+                            <span className={`inline-block px-3 py-1 rounded-full text-xs font-semibold ${new Date(ev.end_time) < new Date()
+                                ? 'bg-gray-400 text-white'
+                                : new Date(ev.start_time) <= new Date() && new Date(ev.end_time) >= new Date()
+                                  ? 'bg-green-600 text-white'
+                                  : 'bg-amber-600 text-white'
+                              }`}>
+                              {new Date(ev.end_time) < new Date()
+                                ? 'Past Event'
+                                : new Date(ev.start_time) <= new Date() && new Date(ev.end_time) >= new Date()
+                                  ? 'Current Event'
+                                  : 'Upcoming Event'
+                              }
+                            </span>                          <span className={`inline-block px-3 py-1 rounded-full text-xs font-semibold ${ev.event_type === 'virtual'
+                                ? 'bg-blue-100 text-blue-800'
+                                : 'bg-green-100 text-green-800'
+                              }`}>
+                              {ev.event_type === 'virtual' ? 'Virtual' : 'Physical'}
+                            </span>
+                          </div>
+                          <h3 className="text-xl font-bold text-gray-900 mb-3 line-clamp-2">{ev.title}</h3>
+                          <div className="space-y-2 mb-4 text-sm text-gray-600">
                             <div className="flex items-center gap-2">
-                              <FontAwesomeIcon icon={faMapMarkerAlt} className="text-accent-500" />
-                              <span className="line-clamp-1">{ev.location_address}</span>
+                              <FontAwesomeIcon icon={faClock} className="text-accent-500" />
+                              <span>{new Date(ev.start_time).toLocaleDateString()} at {new Date(ev.start_time).toLocaleTimeString()}</span>
                             </div>
-                          )}
+                            {ev.location_address && (
+                              <div className="flex items-center gap-2">
+                                <FontAwesomeIcon icon={faMapMarkerAlt} className="text-accent-500" />
+                                <span className="line-clamp-1">{ev.location_address}</span>
+                              </div>
+                            )}
+                          </div>
+                          <p className="text-gray-700 mb-4 line-clamp-3">{ev.description?.slice(0, 120)}...</p>
+                          <div className="flex justify-between items-center">
+                            <span className="inline-block px-4 py-2 rounded-lg text-sm font-semibold bg-accent-600 text-white hover:bg-accent-700 transition-colors">
+                              Register Now
+                            </span>
+                          </div>
                         </div>
-                        <p className="text-gray-700 mb-4 line-clamp-3">{ev.description?.slice(0, 120)}...</p>
-                        <div className="flex justify-between items-center">
-                          <span className="inline-block px-4 py-2 rounded-lg text-sm font-semibold bg-accent-600 text-white hover:bg-accent-700 transition-colors">
-                            Register Now
-                          </span>
-                        </div>
-                      </div>
-                    </Link>
-                  </motion.div>
+                      </Link>
+                    </motion.div>
                   )
                 ))}
               </div>
@@ -187,29 +202,28 @@ function Events() {
             {/* Pagination */}
             {totalPages > 1 && (
               <div className="flex justify-center gap-2 mt-8">
-                <button 
-                  onClick={() => setPage(p => Math.max(1, p - 1))} 
-                  disabled={page === 1} 
+                <button
+                  onClick={() => setPage(p => Math.max(1, p - 1))}
+                  disabled={page === 1}
                   className="px-4 py-2 rounded-lg bg-gray-200 text-gray-700 font-semibold disabled:opacity-50 hover:bg-gray-300 transition-colors"
                 >
                   Previous
                 </button>
                 {[...Array(totalPages)].map((_, i) => (
-                  <button 
-                    key={i} 
-                    onClick={() => setPage(i + 1)} 
-                    className={`px-4 py-2 rounded-lg font-semibold transition-colors ${
-                      page === i + 1 
-                        ? 'bg-amber-600 text-white' 
+                  <button
+                    key={i}
+                    onClick={() => setPage(i + 1)}
+                    className={`px-4 py-2 rounded-lg font-semibold transition-colors ${page === i + 1
+                        ? 'bg-amber-600 text-white'
                         : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
-                    }`}
+                      }`}
                   >
                     {i + 1}
                   </button>
                 ))}
-                <button 
-                  onClick={() => setPage(p => Math.min(totalPages, p + 1))} 
-                  disabled={page === totalPages} 
+                <button
+                  onClick={() => setPage(p => Math.min(totalPages, p + 1))}
+                  disabled={page === totalPages}
                   className="px-4 py-2 rounded-lg bg-gray-200 text-gray-700 font-semibold disabled:opacity-50 hover:bg-gray-300 transition-colors"
                 >
                   Next
@@ -227,9 +241,9 @@ function Events() {
                   <div key={ev.event_id} className="bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden opacity-75">
                     {ev.image_url ? (
                       <div className="aspect-video bg-gray-200">
-                        <img 
-                          src={ev.image_url} 
-                          alt={ev.title} 
+                        <img
+                          src={ev.image_url}
+                          alt={ev.title}
                           className="w-full h-full object-cover"
                           onError={e => { e.target.onerror = null; e.target.src = '/cpnBanner.png'; }}
                         />
@@ -242,11 +256,10 @@ function Events() {
                     <div className="p-6">
                       <div className="flex items-center gap-2 mb-3">
                         <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-gray-400 text-white">Past Event</span>
-                        <span className={`inline-block px-3 py-1 rounded-full text-xs font-semibold ${
-                          ev.event_type === 'virtual' 
-                            ? 'bg-blue-100 text-blue-800' 
+                        <span className={`inline-block px-3 py-1 rounded-full text-xs font-semibold ${ev.event_type === 'virtual'
+                            ? 'bg-blue-100 text-blue-800'
                             : 'bg-green-100 text-green-800'
-                        }`}>
+                          }`}>
                           {ev.event_type === 'virtual' ? 'Virtual' : 'Physical'}
                         </span>
                       </div>
@@ -272,7 +285,7 @@ function Events() {
           )}
         </div>
       </div>
-      <JoinCommunityBanner/>
+      <JoinCommunityBanner />
     </div>
   );
 }

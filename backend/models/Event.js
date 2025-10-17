@@ -37,6 +37,10 @@ const eventSchema = new mongoose.Schema({
     type: String,
     default: null
   },
+  rsvp: {
+    type: String,
+    default: null
+  },
   start_time: {
     type: Date,
     required: true

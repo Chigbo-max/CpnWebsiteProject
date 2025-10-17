@@ -75,7 +75,9 @@ router.put('/:event_id', authenticateAdmin, async (req, res) => {
       image_url: image_url || updates.image_url,
       location_address: updates.location_address || null,
       location_map_url: updates.location_map_url || null,
-      virtual_link: updates.virtual_link || null
+      virtual_link: updates.virtual_link || null,
+      rsvp: updates.rsvp || null
+
     };
 
     const updatedEvent = await eventService.updateEvent(event_id, updateData);
@@ -138,6 +140,9 @@ router.post('/:event_id/register', async (req, res) => {
       locationInfo = `<b>Meeting Link:</b> <a href="${event.virtual_link}">${event.virtual_link}</a>`;
     }
 
+let rsvpInfo = event.rsvp ? `<p><b>RSVP Here:</b> <a href="${event.rsvp}">${event.rsvp}</a></p>` : '';
+
+
     await transporter.sendMail({
       from: process.env.EMAIL_USER,
       to: email,
@@ -149,6 +154,8 @@ router.post('/:event_id/register', async (req, res) => {
           <p>Your registration code: <b>${reg.registration_code}</b></p>
           <p>Event Date: ${new Date(event.start_time).toLocaleString()} - ${new Date(event.end_time).toLocaleString()}</p>
           <p>${locationInfo}</p>
+          ${rsvpInfo}
+
         `
       })
     });
