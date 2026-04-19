@@ -6,6 +6,9 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPlay, faPause } from "@fortawesome/free-solid-svg-icons";
 import { faSpotify } from "@fortawesome/free-brands-svg-icons";
 
+const cpnPodcastLink = import.meta.env.VITE_CPN_PODCAST;
+
+
 const PodcastEpisodes = () => {
   const dispatch = useDispatch();
   const {
@@ -53,14 +56,27 @@ const PodcastEpisodes = () => {
 
   if (status === "loading")
     return <SimpleSpinner message="Loading episodes..." />;
-  if (status === "failed") return <p className="text-red-600">Error: {error}</p>;
+  if (status === "failed") {
+    console.error("Fetch failed:", error);
+    return(
+      <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+    <a
+      href={cpnPodcastLink}
+      className="inline-flex items-center gap-3 px-8 py-4 bg-accent-500 text-gray-900 font-bold text-lg rounded-xl shadow-2xl hover:bg-accent-600 hover:scale-105 transition-all duration-300 border-2 border-accent-500 focus:outline-none focus:ring-4 focus:ring-accent-500 focus:ring-opacity-50"
+    >
+      <FontAwesomeIcon icon={faSpotify} className="text-2xl" />
+      <span>Please visit our podcast page</span>
+    </a>
+  </div>
+    )
+  }
 
   return (
     <div className="flex flex-col gap-8">
       <div className="flex items-center gap-4 mb-4">
         <label className="text-gray-900 font-semibold">Episodes per page:</label>
-        <select 
-          value={episodesPerPage} 
+        <select
+          value={episodesPerPage}
           onChange={handlePageSizeChange}
           className="rounded-md px-3 py-2 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-accent-400 text-white bg-primary-900 shadow-sm"
         >
@@ -97,13 +113,13 @@ const PodcastEpisodes = () => {
 
                 <div className="flex flex-col gap-2 mt-2">
                   {episode.audio_preview_url ? (
-                    <button 
+                    <button
                       onClick={() => handlePlayPause(episode.id)}
                       className={`modernaccentBtn flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-semibold text-white shadow-md transition-all duration-300 text-sm ${playingId === episode.id ? 'ring-2 ring-accent-500' : ''}`}
                     >
-                      <FontAwesomeIcon 
-                        icon={playingId === episode.id ? faPause : faPlay} 
-                        className="text-base" 
+                      <FontAwesomeIcon
+                        icon={playingId === episode.id ? faPause : faPlay}
+                        className="text-base"
                       />
                       {playingId === episode.id ? "Pause Preview" : "Play Preview"}
                     </button>
@@ -136,8 +152,8 @@ const PodcastEpisodes = () => {
       )}
 
       <div className="flex flex-wrap gap-2 justify-center items-center mt-8">
-        <button 
-          onClick={() => handlePageChange(currentPage - 1)} 
+        <button
+          onClick={() => handlePageChange(currentPage - 1)}
           disabled={currentPage === 1}
           className="px-3 py-2 rounded-md bg-gray-900 text-white font-semibold hover:bg-accent-600 transition-colors disabled:opacity-50"
         >
@@ -152,8 +168,8 @@ const PodcastEpisodes = () => {
             {index + 1}
           </button>
         ))}
-        <button 
-          onClick={() => handlePageChange(currentPage + 1)} 
+        <button
+          onClick={() => handlePageChange(currentPage + 1)}
           disabled={currentPage === totalPages}
           className="px-3 py-2 rounded-md bg-gray-900 text-white font-semibold hover:bg-accent-600 transition-colors disabled:opacity-50"
         >

@@ -9,7 +9,7 @@ COPY package*.json ./
 
 RUN npm cache clean --force
 # Install dependencies cleanly using npm ci (recommended for production)
-RUN npm install
+RUN npm install 
 
 # Copy all remaining source code AFTER installing dependencies
 COPY . .
