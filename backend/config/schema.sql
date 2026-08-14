@@ -45,7 +45,6 @@ CREATE TABLE IF NOT EXISTS contact_inquiries (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     responded_at TIMESTAMP
 );
-
 -- Events table
 CREATE TABLE IF NOT EXISTS events (
     id SERIAL PRIMARY KEY,
