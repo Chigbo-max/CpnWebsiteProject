@@ -48,6 +48,9 @@ function initializeServer() {
     'https://cprofessionalsnetworkdev.onrender.com',
     'https://cpn-front-dev.onrender.com',
     'https://www.cprofessionalsnetwork.com',
+    ...(process.env.FRONTEND_URL
+    ? process.env.FRONTEND_URL.split(',')
+    : [])
   ];
 
   app.use(cors({

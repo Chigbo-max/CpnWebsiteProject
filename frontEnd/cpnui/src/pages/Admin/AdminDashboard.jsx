@@ -151,8 +151,8 @@ function AdminDashboard() {
       // Determine WebSocket URL based on environment
       let wsUrl;
       if (window.location.hostname === 'localhost') {
-        // Local development - connect to backend port (5000)
-        wsUrl = `ws://localhost:5000`;
+        // Local development - connect to backend port (4000)
+        wsUrl = `ws://localhost:4000`;
       } else {
         // Production - use same protocol and host as current page
         const protocol = window.location.protocol === 'https:' ? 'wss' : 'ws';
