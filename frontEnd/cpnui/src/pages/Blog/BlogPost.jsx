@@ -79,7 +79,7 @@ function BlogPost() {
                         <p className="mb-8">{error?.data?.message || error?.message}</p>
                         <Link 
                             to="InsideCPN/blog"
-                            className="inline-flex items-center text-accent-500 hover:text-accent-400 font-semibold"
+                            className="inline-flex items-center text-accent-400 hover:text-accent-300 font-semibold"
                         >
                             <FontAwesomeIcon icon={faArrowLeft} className="mr-2" />
                             Back to Blog
@@ -101,7 +101,7 @@ function BlogPost() {
                 <div className="mb-8">
                     <Link 
                         to="/blog"
-                        className="inline-flex items-center text-accent-500 hover:text-accent-400 font-semibold transition-colors duration-200"
+                        className="inline-flex items-center text-accent-400 hover:text-accent-300 font-semibold transition-colors duration-200"
                     >
                         <FontAwesomeIcon icon={faArrowLeft} className="mr-2" />
                         Back to Blog
@@ -111,7 +111,7 @@ function BlogPost() {
                 {/* Blog Post Content */}
                 <div className="bg-white rounded-xl shadow-xl overflow-hidden">
                     {/* Header with CPN Logo */}
-                    <div className="bg-accent-600 p-8 text-center">
+                    <div className="bg-primary-900 p-8 text-center">
                         <img 
                             src={CpnLogo} 
                             alt="CPN Logo" 

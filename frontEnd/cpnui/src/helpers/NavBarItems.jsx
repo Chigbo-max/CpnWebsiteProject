@@ -4,36 +4,37 @@ export const navBarItems = [
         "path": "/",
         "cName": "nav_bar_item"
     },
-
     {
-        "title": "Courses",
-        "path": "/courses",
+        "title": "About Us",
+        "path": "/InsideCPN/about",
         "cName": "nav_bar_item"
     },
-
+    {
+        "title": "Our Community",
+        "path": "/community",
+        "cName": "nav_bar_item"
+    },
     {
         "title": "Resources",
         "path": "/Resources",
         "cName": "nav_bar_item"
     },
-
     {
         "title": "Events",
         "path": "/events",
         "cName": "nav_bar_item"
     },
-
     {
-        "title": "Inside CPN",
-        "path": "/insideCPN",
-        "cName": "nav_bar_item" 
+        "title": "Join Us",
+        "path": "/join",
+        "cName": "nav_bar_item",
+        "action": "primary"
     },
-
     {
-        "title": "Contact us",
-        "path": "/contactUs",
-        "cName": "nav_bar_item"
+        "title": "Partner with Us",
+        "path": "/partner",
+        "cName": "nav_bar_item",
+        "action": "secondary"
     }
-
 
 ]

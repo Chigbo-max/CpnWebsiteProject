@@ -58,7 +58,7 @@ function Blog() {
                         initial={{ x: "-100vw", opacity: 0 }}
                         animate={{ x: 0, opacity: 1 }}
                         transition={{ duration: 1, ease: "easeOut" }}
-                        className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-accent-500 mb-6"
+                        className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-accent-400 mb-6"
                     >
                         Blog
                     </motion.h1>
@@ -105,15 +105,15 @@ function Blog() {
                                             />
                                         </div>
                                     ) : (
-                                        <div className="aspect-video bg-gradient-to-br from-accent-400 to-accent-600 flex items-center justify-center">
+                                        <div className="aspect-video bg-gradient-to-br from-accent-300 to-accent-500 flex items-center justify-center">
                                             <FaRegNewspaper className="w-16 h-16 text-white" />
                                         </div>
                                     )}
                                     <div className="p-6">
                                         <div className="flex items-center text-sm text-gray-500 mb-3">
-                                            <FontAwesomeIcon icon={faCalendar} className="mr-2 text-accent-500" />
+                                            <FontAwesomeIcon icon={faCalendar} className="mr-2 text-accent-400" />
                                             <span>{formatDate(post.createdAt)}</span>
-                                            <FontAwesomeIcon icon={faUser} className="ml-4 mr-2 text-accent-500" />
+                                            <FontAwesomeIcon icon={faUser} className="ml-4 mr-2 text-accent-400" />
                                             <span>CPN Team</span>
                                         </div>
                                         <h2 className="text-xl font-bold text-gray-900 mb-3 line-clamp-2">
@@ -124,7 +124,7 @@ function Blog() {
                                         </p>
                                         <Link
                                             to={`/blog/${post.slug}`}
-                                            className="inline-flex items-center text-accent-600 hover:text-accent-700 font-semibold transition-colors duration-200"
+                                            className="inline-flex items-center text-accent-400 hover:text-accent-300 font-semibold transition-colors duration-200"
                                         >
                                             Read More
                                             <FontAwesomeIcon icon={faArrowRight} className="ml-2" />

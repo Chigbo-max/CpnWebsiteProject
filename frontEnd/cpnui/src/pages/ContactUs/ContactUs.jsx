@@ -11,7 +11,8 @@ const Contact = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    message: ''
+    message: '',
+    subscribeToNewsletter: false,
   });
   const [submitContact, { isLoading }] = useSubmitContactMutation();
   const [submitStatus, setSubmitStatus] = useState(null);
@@ -28,9 +29,9 @@ const Contact = () => {
     e.preventDefault();
     setSubmitStatus(null);
     try {
-      await submitContact(formData).unwrap();
-      setSubmitStatus('success');
-      setFormData({ name: '', email: '', message: '' });
+      const response = await submitContact(formData).unwrap();
+      setSubmitStatus(response.newsletterSubscription === 'failed' ? 'partial' : 'success');
+      setFormData({ name: '', email: '', message: '', subscribeToNewsletter: false });
     } catch {
       setSubmitStatus('error');
     }
@@ -83,6 +84,12 @@ const Contact = () => {
                     <span className="text-green-800">Message sent successfully! We&apos;ll get back to you soon.</span>
                   </div>
                 )}
+
+                {submitStatus === 'partial' && (
+                  <div className="mb-6 p-4 bg-amber-50 border border-amber-200 rounded-lg" role="status">
+                    Your message was sent, but newsletter signup did not complete. You can subscribe using the form alongside this one.
+                  </div>
+                )}
                 
                 {submitStatus === 'error' && (
                   <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg flex items-center">
@@ -133,6 +140,20 @@ const Contact = () => {
                       className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-accent-400 resize-none"
                     ></textarea>
                   </div>
+                  <label htmlFor="support-newsletter-opt-in" className="mb-5 flex items-start gap-3 text-sm text-gray-700">
+                    <input
+                      id="support-newsletter-opt-in"
+                      name="subscribeToNewsletter"
+                      type="checkbox"
+                      checked={formData.subscribeToNewsletter}
+                      onChange={(event) => setFormData((current) => ({
+                        ...current,
+                        subscribeToNewsletter: event.target.checked,
+                      }))}
+                      className="mt-1 h-4 w-4 accent-gray-900"
+                    />
+                    <span>Also subscribe me to CPN newsletter updates. I can unsubscribe at any time.</span>
+                  </label>
                   <button 
                     type="submit" 
                     disabled={isLoading}

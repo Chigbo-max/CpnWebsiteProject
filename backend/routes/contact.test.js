@@ -1,0 +1,123 @@
+const mockSubmitContactForm = jest.fn();
+const mockSubscribeToNewsletter = jest.fn();
+const mockSendMail = jest.fn();
+
+jest.mock('../services/ContactService', () => ({
+  ContactServiceImpl: jest.fn().mockImplementation(() => ({
+    submitContactForm: mockSubmitContactForm,
+    subscribeToNewsletter: mockSubscribeToNewsletter,
+  })),
+}));
+jest.mock('../config/mailer', () => ({ createMailer: jest.fn() }));
+jest.mock('../services/MailerLiteService', () => ({
+  subscribeToMailerLite: jest.fn(),
+}));
+
+const request = require('supertest');
+const { app } = require('../server');
+const { createMailer } = require('../config/mailer');
+const { subscribeToMailerLite } = require('../services/MailerLiteService');
+
+describe('Contact API', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+    mockSubmitContactForm.mockResolvedValue({ id: 'inquiry-1' });
+    mockSubscribeToNewsletter.mockResolvedValue({ id: 'subscriber-1' });
+    mockSendMail.mockResolvedValue({});
+    createMailer.mockResolvedValue({ sendMail: mockSendMail });
+    subscribeToMailerLite.mockResolvedValue({ data: { id: 'mailer-1' } });
+    process.env.EMAIL_USER = 'support@example.com';
+  });
+
+  afterAll(() => {
+    delete process.env.EMAIL_USER;
+  });
+
+  it('subscribes visitors through MailerLite and keeps a local admin record', async () => {
+    const response = await request(app)
+      .post('/api/contact/subscribe')
+      .send({ name: 'Taylor Visitor', email: 'taylor@example.com' });
+
+    expect(response.statusCode).toBe(201);
+    expect(subscribeToMailerLite).toHaveBeenCalledWith({
+      name: 'Taylor Visitor',
+      email: 'taylor@example.com',
+    });
+    expect(mockSubscribeToNewsletter).toHaveBeenCalledWith({
+      name: 'Taylor Visitor',
+      email: 'taylor@example.com',
+    });
+  });
+
+  it('sends support requests to the configured inbox without subscribing by default', async () => {
+    const response = await request(app)
+      .post('/api/contact/submit')
+      .send({
+        name: 'Taylor Visitor',
+        email: 'taylor@example.com',
+        message: 'Please help me.',
+      });
+
+    expect(response.statusCode).toBe(201);
+    expect(mockSendMail).toHaveBeenCalledWith(expect.objectContaining({
+      to: 'support@example.com',
+      replyTo: 'taylor@example.com',
+      subject: 'Support Request from Taylor Visitor',
+      text: 'Please help me.',
+    }));
+    expect(subscribeToMailerLite).not.toHaveBeenCalled();
+  });
+
+  it('sends contact inquiries to the configured MailerLite account inbox', async () => {
+    process.env.EMAIL_USER = 'mailer-account@example.com';
+
+    const response = await request(app)
+      .post('/api/contact/submit')
+      .send({
+        name: 'Taylor Visitor',
+        email: 'taylor@example.com',
+        message: 'Please help me.',
+      });
+
+    expect(response.statusCode).toBe(201);
+    expect(mockSendMail).toHaveBeenCalledWith(expect.objectContaining({
+      to: 'mailer-account@example.com',
+    }));
+  });
+
+  it('subscribes support request senders only when they opt in', async () => {
+    const response = await request(app)
+      .post('/api/contact/submit')
+      .send({
+        name: 'Taylor Visitor',
+        email: 'taylor@example.com',
+        message: 'Please help me.',
+        subscribeToNewsletter: true,
+      });
+
+    expect(response.statusCode).toBe(201);
+    expect(response.body.newsletterSubscription).toBe('subscribed');
+    expect(subscribeToMailerLite).toHaveBeenCalledWith({
+      name: 'Taylor Visitor',
+      email: 'taylor@example.com',
+    });
+  });
+
+  it('reports newsletter failure separately after the support message is sent', async () => {
+    subscribeToMailerLite.mockRejectedValueOnce(new Error('MailerLite unavailable'));
+
+    const response = await request(app)
+      .post('/api/contact/submit')
+      .send({
+        name: 'Taylor Visitor',
+        email: 'taylor@example.com',
+        message: 'Please help me.',
+        subscribeToNewsletter: true,
+      });
+
+    expect(response.statusCode).toBe(201);
+    expect(response.body.newsletterSubscription).toBe('failed');
+    expect(mockSendMail).toHaveBeenCalled();
+    expect(mockSubscribeToNewsletter).not.toHaveBeenCalled();
+  });
+});

@@ -1,39 +1,35 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faInstagram, faSpotify, faWhatsapp } from '@fortawesome/free-brands-svg-icons';
-import { faPhone, faEnvelope, faClock } from '@fortawesome/free-solid-svg-icons'; 
+import { faInstagram, faLinkedin, faSpotify, faWhatsapp, faYoutube } from '@fortawesome/free-brands-svg-icons';
 import FooterLogo from "../../assets/ChristianProfessionalsNetwork.png";
 import { Link } from "react-router-dom";
-import clubhouseIcon from "../../assets/clubhouse.svg";
 
 
 
 
 const cpnPodcast = import.meta.env.VITE_CPN_PODCAST;
-const whatsappLink = import.meta.env.VITE_WHATSAPP_LINK;
 const instagramLink = import.meta.env.VITE_INSTAGRAM_LINK;
-const clubhouseLink = import.meta.env.VITE_CLUBHOUSE_LINK;
+const linkedinLink = import.meta.env.VITE_LINKEDIN_LINK;
+const youtubeLink = import.meta.env.VITE_YOUTUBE_LINK;
 
-const quickLinks = [
+const exploreLinks = [
     { title: "Home", path: "/" },
     { title: "About Us", path: "/InsideCPN/about" },
-    { title: "Courses", path: "/courses" },
+    { title: "Our Community", path: "/community" },
     { title: "Resources", path: "/Resources" },
-    { title: "Events", path: "/events" },
-    { title: "Contact Us", path: "/contactUs" }
+    { title: "Events", path: "/events" }
 ];
 
-const resources = [
-    { title: "Latest Podcast", path: "/Resources/listen" },
-    { title: "Blog Articles", path: "InsideCPN/blog" },
-    { title: "Leadership Resources", path: "/Resources" },
-    { title: "Events", path: "/events" },
+const getInvolvedLinks = [
+    { title: "Join Us", path: "/join" },
+    { title: "Partner With Us", path: "/partner" },
+    { title: "Contact Us", path: "/contactUs" },
 ];
 
 const socialLinks = [
-    { icon: faSpotify, url: cpnPodcast, label: "Spotify" },
-    { icon: faWhatsapp, url: whatsappLink, label: "WhatsApp" },
     { icon: faInstagram, url: instagramLink, label: "Instagram" },
-    { icon: clubhouseIcon, url: clubhouseLink, label: "Clubhouse", isSvg: true }
+    { icon: faLinkedin, url: linkedinLink, label: "LinkedIn" },
+    { icon: faYoutube, url: youtubeLink, label: "YouTube" },
+    { icon: faSpotify, url: cpnPodcast, label: "Spotify" },   
 ];
 
 function Footer() {
@@ -49,40 +45,19 @@ function Footer() {
                             <img 
                                 src={FooterLogo} 
                                 alt="CPN Logo" 
-                                className="w-32 sm:w-40 h-auto mb-4 sm:mb-6"
+                                className="w-32 sm:w-40 h-auto mb-4 mt-[-50px] sm:mb-6"
                             />
                             <p className="text-gray-300 text-sm leading-relaxed mb-4 sm:mb-6">
                                 Empowering professionals to excel in their industries through biblical principles, 
                                 ethical leadership, and Kingdom-focused excellence.
                             </p>
-                            <div className="flex space-x-3 sm:space-x-4">
-                                {socialLinks.map((social, index) => (
-                                    <a
-                                        key={index}
-                                        href={social.url}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="bg-gray-800 hover:bg-amber-600 text-white p-2 sm:p-3 rounded-full transition-all duration-300 hover:scale-110"
-                                        aria-label={social.label}
-                                    >
-                                        {social.isSvg ? (
-                                            <img src={social.icon} alt={social.label} className="w-6 h-6" />
-                                        ) : (
-                                        <FontAwesomeIcon icon={social.icon} className="text-sm sm:text-lg" />
-                                        )}
-                                    </a>
-                                ))}
-                            </div>
                         </div>
 
-                        {/* Quick Links */}
+                        {/* Explore */}
                         <div className="sm:col-span-1">
-                            <h3 className="text-base sm:text-lg font-bold text-accent-400 mb-4 sm:mb-6">Quick Links</h3>
+                            <h3 className="text-base sm:text-lg font-bold text-accent-400 mb-4 sm:mb-6">Explore</h3>
                             <ul className="space-y-2 sm:space-y-3">
-                                {quickLinks.concat([
-                                    { title: "Terms of Service", path: "/terms" },
-                                    { title: "Privacy Policy", path: "/privacy" }
-                                ]).map((link, idx) => (
+                                {exploreLinks.map((link, idx) => (
                                     <li key={idx}>
                                         <Link 
                                             to={link.path}
@@ -95,11 +70,11 @@ function Footer() {
                             </ul>
                         </div>
 
-                        {/* Resources */}
+                        {/* Get Involved */}
                         <div className="sm:col-span-1">
-                            <h3 className="text-base sm:text-lg font-bold text-accent-400 mb-4 sm:mb-6">Resources</h3>
+                            <h3 className="text-base sm:text-lg font-bold text-accent-400 mb-4 sm:mb-6">Get Involved</h3>
                             <ul className="space-y-2 sm:space-y-3">
-                                {resources.map((resource, index) => (
+                                {getInvolvedLinks.map((resource, index) => (
                                     <li key={index}>
                                         <Link 
                                             to={resource.path}
@@ -112,34 +87,22 @@ function Footer() {
                             </ul>
                         </div>
 
-                        {/* Contact Information */}
+                        {/* Stay Connected */}
                         <div className="sm:col-span-2 lg:col-span-1">
-                            <h3 className="text-base sm:text-lg font-bold text-accent-400 mb-4 sm:mb-6">Contact Info</h3>
-                            <div className="space-y-3 sm:space-y-4">
-                                <div className="flex items-start space-x-3">
-                                    <FontAwesomeIcon icon={faPhone} className="text-accent-400 mt-1 text-sm" />
-                                    <div>
-                                        <p className="text-gray-300 text-sm font-medium">Phone</p>
-                                        <p className="text-gray-400 text-sm">+234 703 328 8115</p>
-                                    </div>
-                                </div>
-                                
-                                <div className="flex items-start space-x-3">
-                                    <FontAwesomeIcon icon={faEnvelope} className="text-accent-400 mt-1 text-sm" />
-                                    <div>
-                                        <p className="text-gray-300 text-sm font-medium">Email</p>
-                                        <p className="text-gray-400 text-sm">cprofessionalsnetwork@gmail.com</p>
-                                    </div>
-                                </div>
-                                
-                                <div className="flex items-start space-x-3">
-                                    <FontAwesomeIcon icon={faClock} className="text-accent-400 mt-1 text-sm" />
-                                    <div>
-                                        <p className="text-gray-300 text-sm font-medium">Prayer Time</p>
-                                        <p className="text-gray-400 text-sm">Wednesdays 5AM (WhatsApp)</p>
-                                    </div>
-                                </div>
-                            </div>
+                            <h3 className="text-base sm:text-lg font-bold text-accent-400 mb-4 sm:mb-6">Stay Connected</h3>
+                            <ul className="space-y-2 sm:space-y-3">
+                                {socialLinks.map((social) => (
+                                    <li key={social.label}>
+                    
+                                            <a href={social.url} target="_blank" rel="noopener noreferrer" aria-label={`Follow CPN on ${social.label}`} className="inline-flex items-center gap-3 py-1 text-gray-300 hover:text-accent-400">
+                                                <FontAwesomeIcon icon={social.icon} aria-hidden="true" className="w-4" />
+                                                {social.label}
+                                            </a>
+                                         
+                                    </li>
+                                ))}
+                                <li><Link to="/#newsletter-signup" className="block py-1 text-gray-300 hover:text-accent-400">Newsletter</Link></li>
+                            </ul>
                         </div>
                     </div>
                 </div>
@@ -152,7 +115,7 @@ function Footer() {
                         <div className="flex flex-col sm:flex-row justify-between items-center space-y-3 sm:space-y-0">
                             <div className="text-center sm:text-left">
                                 <p className="text-gray-400 text-xs sm:text-sm">
-                                    &copy; 2025 Christian Professionals Network. All Rights Reserved.
+                                    &copy; 2026 Christian Professionals Network. All Rights Reserved.
                                 </p>
                             </div>
                             <div className="flex flex-wrap justify-center sm:justify-end gap-4 sm:gap-6 text-xs sm:text-sm">

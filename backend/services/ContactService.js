@@ -32,18 +32,11 @@ class ContactServiceImpl extends IContactService {
       throw new Error('Email is required');
     }
 
-    // Check if already subscribed
-    const existing = await Subscriber.findOne({ email });
-    if (existing) {
-      throw new Error('Email already subscribed');
-    }
-
-    const subscriber = new Subscriber({
-      email,
-      name
-    });
-
-    return await subscriber.save();
+    return Subscriber.findOneAndUpdate(
+      { email: email.trim().toLowerCase() },
+      { $set: { name: name || '' }, $setOnInsert: { email: email.trim().toLowerCase() } },
+      { new: true, upsert: true, setDefaultsOnInsert: true }
+    );
   }
 }
 

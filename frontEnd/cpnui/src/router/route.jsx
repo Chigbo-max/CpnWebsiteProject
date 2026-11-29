@@ -1,7 +1,7 @@
 import { createBrowserRouter } from "react-router-dom";
 import Home from "../pages/Home/Home";
 import Courses from "../pages/Courses/Courses";
-import Resources from "../pages/Resources/Resources";
+import Resources from "../pages/Resources/ResourcesLanding";
 import Events from "../pages/Events/Events";
 import Listen from "../pages/Listen/Listen";
 import Blog from "../pages/Blog/Blog"
@@ -27,6 +27,9 @@ import Privacy from '../pages/Legal/Privacy';
 import DoingLeadershipDifferently from '../pages/Courses/DoingLeadershipDifferently.jsx';
 import DoingWorkDifferently from '../pages/Courses/DoingWorkDifferently.jsx';
 import UserRegistration from '../pages/UserRegistration/UserRegistration.jsx';
+import Community from '../pages/Community/Community.jsx';
+import Join from '../pages/Join/Join.jsx';
+import Partner from '../pages/Partner/Partner.jsx';
 
 const BrowserRouter = createBrowserRouter(
     [{
@@ -46,6 +49,9 @@ const BrowserRouter = createBrowserRouter(
         { path: "/events", element: <Events /> },
         { path: "/events/:eventId", element: <EventDetail /> },
         { path: "/InsideCPN/about", element: <About /> },
+        { path: "/community", element: <Community /> },
+        { path: "/join", element: <Join /> },
+        { path: "/partner", element: <Partner /> },
         { path: "/contactUs", element: <ContactUs /> },
         { path: "/register", element: <UserRegistration /> },
         { path: "/terms", element: <Terms /> },

@@ -6,8 +6,13 @@ import { faCalendarAlt, faMapMarkerAlt, faClock } from '@fortawesome/free-solid-
 import SimpleSpinner from '../../components/SimpleSpinner';
 import { useGetEventsQuery } from '../../features/event/eventApi';
 import JoinCommunityBanner from "../../components/JoinCommunityBanner";
+import usePageMeta from '../../helpers/usePageMeta';
 
 function Events() {
+  usePageMeta({
+    title: 'CPN Events | Gatherings for Christian Professionals',
+    description: 'Discover upcoming CPN events, gatherings and learning opportunities for Christian professionals interested in faith, work and leadership.',
+  });
   const [search, setSearch] = useState('');
   const [typeFilter, setTypeFilter] = useState('');
   const [page, setPage] = useState(1);
@@ -33,23 +38,24 @@ function Events() {
     return data;
   }, [search, typeFilter, events]);
 
-  const now = new Date();
-  const upcoming = filtered.filter(ev => {
-    const startTime = new Date(ev.start_time);
-    return startTime > now;
-  });
-  const current = filtered.filter(ev => {
-    const startTime = new Date(ev.start_time);
-    const endTime = new Date(ev.end_time);
-    return startTime <= now && endTime >= now;
-  });
-  const past = filtered.filter(ev => {
-    const endTime = new Date(ev.end_time);
-    return endTime < now;
-  });
+  const { upcomingAndCurrent, past } = useMemo(() => {
+    const now = new Date();
+    const upcomingAndCurrent = [];
+    const past = [];
 
-  // Pagination for upcoming events
-  const upcomingAndCurrent = [...upcoming, ...current];
+    filtered.forEach((event) => {
+      if (new Date(event.end_time) < now) {
+        past.push(event);
+      } else {
+        upcomingAndCurrent.push(event);
+      }
+    });
+
+    upcomingAndCurrent.sort((first, second) => new Date(first.start_time) - new Date(second.start_time));
+    past.sort((first, second) => new Date(second.start_time) - new Date(first.start_time));
+    return { upcomingAndCurrent, past };
+  }, [filtered]);
+
   const totalPages = Math.ceil(upcomingAndCurrent.length / PER_PAGE);
   const paginatedUpcoming = useMemo(() => {
     const start = (page - 1) * PER_PAGE;
@@ -75,7 +81,7 @@ function Events() {
             transition={{ duration: 1, ease: "easeOut" }}
             className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-accent-500 mb-6"
           >
-            Events
+            Let&apos;s Meet, Learn and Connect
           </motion.h1>
           <motion.p
             initial={{ x: "100vw", opacity: 0 }}
@@ -83,14 +89,21 @@ function Events() {
             transition={{ duration: 1, delay: 0.3, ease: "easeOut" }}
             className="text-xl sm:text-2xl md:text-3xl text-white max-w-4xl mx-auto leading-relaxed"
           >
-            Join us at our upcoming events and connect with fellow professionals
-            in our community. Discover opportunities for growth and networking.
+            Discover opportunities to gather with Christian professionals, engage with relevant conversations and learn together about faith, work and leadership.
           </motion.p>
+          <a href="#upcoming-events" className="mt-3 inline-flex min-h-12 items-center justify-center rounded-md bg-accent-500 px-6 py-3 font-semibold text-primary-900 hover:bg-accent-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+            Explore Upcoming Events
+          </a>
         </div>
       </section>
 
       <div className="w-full px-4 sm:px-6 lg:px-8 py-16 bg-gradient-to-br from-gray-50 to-amber-50">
         <div className="max-w-7xl mx-auto">
+          <section className="mb-12 max-w-4xl" aria-labelledby="events-intro-title">
+            <h2 id="events-intro-title" className="text-3xl font-bold text-primary-900">Gather Around What Matters</h2>
+            <p className="mt-4 text-lg leading-relaxed text-gray-700">Some conversations are better shared. CPN events create opportunities for Christian professionals to meet, exchange ideas, learn from one another and engage with questions that matter in the workplace and beyond.</p>
+            <p className="mt-3 text-lg leading-relaxed text-gray-700">From online gatherings to in-person events, find out what is coming up and how to take part.</p>
+          </section>
           {/* Search and Filter Section */}
           <div className="mb-12 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
@@ -113,7 +126,7 @@ function Events() {
             </div>
           </div>
 
-          <section className="mb-16">
+          <section id="upcoming-events" className="mb-16 scroll-mt-24">
             {isLoading ? (
               <SimpleSpinner message="Loading events..." />
             ) : isError ? (
@@ -123,8 +136,12 @@ function Events() {
                 <div className="w-24 h-24 bg-gray-200 rounded-full flex items-center justify-center mx-auto mb-4">
                   <FontAwesomeIcon icon={faCalendarAlt} className="text-4xl text-gray-400" />
                 </div>
-                <h3 className="text-xl font-semibold text-gray-700 mb-2">No upcoming events</h3>
-                <p className="text-gray-500">Check back soon for new events!</p>
+                <h3 className="text-xl font-semibold text-gray-700 mb-2">Nothing Scheduled Right Now</h3>
+                <p className="mx-auto max-w-2xl text-gray-600">There are no upcoming CPN events listed at the moment. In the meantime, explore our resources or connect with the community to stay engaged with conversations about faith and work.</p>
+                <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+                  <Link to="/Resources" className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary-900 px-5 py-3 font-semibold text-white hover:bg-primary-800">Explore Resources</Link>
+                  <Link to="/community" className="inline-flex min-h-11 items-center justify-center rounded-md border border-primary-900 px-5 py-3 font-semibold text-primary-900 hover:bg-primary-50">Join the Community</Link>
+                </div>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

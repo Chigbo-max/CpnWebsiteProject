@@ -62,7 +62,7 @@ const PodcastEpisodes = () => {
       <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
     <a
       href={cpnPodcastLink}
-      className="inline-flex items-center gap-3 px-8 py-4 bg-accent-500 text-gray-900 font-bold text-lg rounded-xl shadow-2xl hover:bg-accent-600 hover:scale-105 transition-all duration-300 border-2 border-accent-500 focus:outline-none focus:ring-4 focus:ring-accent-500 focus:ring-opacity-50"
+      className="inline-flex items-center gap-3 px-8 py-4 bg-accent-400 text-gray-900 font-bold text-lg rounded-xl shadow-2xl hover:bg-accent-300 hover:scale-105 transition-all duration-300 border-2 border-accent-400 focus:outline-none focus:ring-4 focus:ring-accent-500 focus:ring-opacity-50"
     >
       <FontAwesomeIcon icon={faSpotify} className="text-2xl" />
       <span>Please visit our podcast page</span>
