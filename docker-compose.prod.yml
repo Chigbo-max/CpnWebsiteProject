@@ -1,8 +1,6 @@
 services:
   backend:
-    build:
-      context: ./backend
-      dockerfile: Dockerfile
+    image: ${DOCKERHUB_USERNAME}/cpn-backend:latest
     container_name: cpn-backend
     restart: unless-stopped
     ports:
@@ -42,21 +40,7 @@ services:
       start_period: 40s
 
   frontend:
-    build:
-      context: ./frontEnd/cpnui
-      dockerfile: Dockerfile
-      args:
-        VITE_BASE_API_URL: ${VITE_BASE_API_URL}
-        VITE_WS_URL: ${VITE_WS_URL}
-        VITE_SPOTIFY_CLIENT_ID: ${VITE_SPOTIFY_CLIENT_ID}
-        VITE_SPOTIFY_CLIENT_SECRET: ${VITE_SPOTIFY_CLIENT_SECRET}
-        VITE_SPOTIFY_REDIRECT_URI: ${VITE_SPOTIFY_REDIRECT_URI}
-        VITE_SHOW_ID: ${VITE_SHOW_ID}
-        VITE_PODCAST_SOURCE: ${VITE_PODCAST_SOURCE}
-        VITE_WHATSAPP_LINK: ${VITE_WHATSAPP_LINK}
-        VITE_INSTAGRAM_LINK: ${VITE_INSTAGRAM_LINK}
-        VITE_CLUBHOUSE_LINK: ${VITE_CLUBHOUSE_LINK}
-        VITE_CPN_PODCAST: ${VITE_CPN_PODCAST}
+    image: ${DOCKERHUB_USERNAME}/cpn-frontend:latest
     container_name: cpn-frontend
     restart: unless-stopped
     ports:
@@ -72,7 +56,7 @@ services:
           "--no-verbose",
           "--tries=1",
           "--spider",
-          "http://localhost:80/"
+          "http://127.0.0.1:80/"
         ]
       interval: 30s
       timeout: 10s
