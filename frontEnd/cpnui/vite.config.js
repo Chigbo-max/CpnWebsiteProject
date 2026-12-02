@@ -1,28 +1,27 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import Sitemap from 'vite-plugin-sitemap';
+import { publicSitemapRoutes } from './src/router/routePaths.js';
 
-
-// https://vite.dev/config/
 export default defineConfig({
   plugins: [
     react(),
+    Sitemap({
+      hostname: import.meta.env.VITE_SITE_URL,
+      dynamicRoutes: publicSitemapRoutes,
+      exclude: ['/admin', '/admin/**'],
+      generateRobotsTxt: true,
+      robots: [
+        {
+          userAgent: '*',
+          allow: '/',
+          disallow: ['/admin', '/admin/'],
+        },
+      ],
+    }),
   ],
   optimizeDeps: {
     exclude: ['lucide-react'],
   },
-  // server: {
-    // proxy: {
-    //   '/api': 'https://cpn-backend-dev.onrender.com',
-    // },
-    // host: true,
-    // strictPort: true,
-    // port: 5173,
-    // hmr: {
-    //   clientPort: 5173,
-    // }
-
-
-  // }
-
 });
 

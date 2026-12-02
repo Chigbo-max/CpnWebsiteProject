@@ -30,43 +30,41 @@ import UserRegistration from '../pages/UserRegistration/UserRegistration.jsx';
 import Community from '../pages/Community/Community.jsx';
 import Join from '../pages/Join/Join.jsx';
 import Partner from '../pages/Partner/Partner.jsx';
+import routePaths from './routePaths.js';
 
 const BrowserRouter = createBrowserRouter(
     [{
-        path: "/",
+        path: routePaths.home,
         element: <Layout />,
         children: [
-        { path: "/", element: <Home /> },
-        { path: "/courses", element: <Courses /> },
-        { path: "/courses/doingWorkDifferently", element: <DoingWorkDifferently /> },
-        { path: "/courses/doingLeadershipDifferently", element: <DoingLeadershipDifferently /> },
-        { path: "InsideCPN/blog", element: <Blog /> },
-        { path: "/blog/:slug", element: <BlogPost /> },
-        { path: "/read", element: <Blog /> },
-        { path: "/Resources", element: <Resources /> },
-        { path: "/Resources/listen", element: <Listen /> },
-        { path: "/Resources/read", element: <Blog /> },
-        { path: "/events", element: <Events /> },
-        { path: "/events/:eventId", element: <EventDetail /> },
-        { path: "/InsideCPN/about", element: <About /> },
-        { path: "/community", element: <Community /> },
-        { path: "/join", element: <Join /> },
-        { path: "/partner", element: <Partner /> },
-        { path: "/contactUs", element: <ContactUs /> },
-        { path: "/register", element: <UserRegistration /> },
-        { path: "/terms", element: <Terms /> },
-        { path: "/privacy", element: <Privacy /> },
-        { path: "/admin/login", element: <AdminLogin /> },
-        { path: "/admin/forgot-password", element: <AdminForgotPassword /> },
-        { path: "/admin/reset-password", element: <AdminResetPassword /> },
-        { path: "/admin/profile", element: <RequireAdminAuth><AdminProfile /></RequireAdminAuth> },
-        { path: "/admin", element: <RequireAdminAuth><AdminDashboard /></RequireAdminAuth> },
-        { path: "/admin/events/create", element: <RequireAdminAuth><EventCreate /></RequireAdminAuth> },
-        { path: "/admin/events/registrations", element: <RequireAdminAuth><EventRegistrations /></RequireAdminAuth> },
-        { path: "/admin/events", element: <RequireAdminAuth><AdminEvents /></RequireAdminAuth> },
-        { path: "/admin/events/edit/:event_id", element: <RequireAdminAuth><EventEdit /></RequireAdminAuth> },
-        { path: "/admin/security", element: <RequireAdminAuth><AdminSecuritySettings /></RequireAdminAuth> },
-        { path: "*", element: <NotFound /> }
+        { path: routePaths.home, element: <Home /> },
+        { path: routePaths.insideBlog, element: <Blog /> },
+        { path: routePaths.blogPost, element: <BlogPost /> },
+        { path: routePaths.read, element: <Blog /> },
+        { path: routePaths.resources, element: <Resources /> },
+        { path: routePaths.listen, element: <Listen /> },
+        { path: routePaths.resourceRead, element: <Blog /> },
+        { path: routePaths.events, element: <Events /> },
+        { path: routePaths.eventDetail, element: <EventDetail /> },
+        { path: routePaths.about, element: <About /> },
+        { path: routePaths.community, element: <Community /> },
+        { path: routePaths.join, element: <Join /> },
+        { path: routePaths.partner, element: <Partner /> },
+        { path: routePaths.contactUs, element: <ContactUs /> },
+        { path: routePaths.register, element: <UserRegistration /> },
+        { path: routePaths.terms, element: <Terms /> },
+        { path: routePaths.privacy, element: <Privacy /> },
+        { path: routePaths.adminLogin, element: <AdminLogin /> },
+        { path: routePaths.adminForgotPassword, element: <AdminForgotPassword /> },
+        { path: routePaths.adminResetPassword, element: <AdminResetPassword /> },
+        { path: routePaths.adminProfile, element: <RequireAdminAuth><AdminProfile /></RequireAdminAuth> },
+        { path: routePaths.admin, element: <RequireAdminAuth><AdminDashboard /></RequireAdminAuth> },
+        { path: routePaths.adminEventCreate, element: <RequireAdminAuth><EventCreate /></RequireAdminAuth> },
+        { path: routePaths.adminEventRegistrations, element: <RequireAdminAuth><EventRegistrations /></RequireAdminAuth> },
+        { path: routePaths.adminEvents, element: <RequireAdminAuth><AdminEvents /></RequireAdminAuth> },
+        { path: routePaths.adminEventEdit, element: <RequireAdminAuth><EventEdit /></RequireAdminAuth> },
+        { path: routePaths.adminSecurity, element: <RequireAdminAuth><AdminSecuritySettings /></RequireAdminAuth> },
+        { path: routePaths.notFound, element: <NotFound /> }
         ]
     }]
 )
