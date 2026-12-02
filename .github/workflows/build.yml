@@ -143,6 +143,7 @@ jobs:
             VITE_YOUTUBE_LINK=${{secrets.VITE_YOUTUBE_LINK}}
             VITE_JOIN_FORM_EMBED_URL=${{secrets.VITE_JOIN_FORM_EMBED_URL}}
             VITE_PARTNER_FORM_EMBED_URL=${{secrets.VITE_PARTNER_FORM_EMBED_URL}}
+            VITE_SITE_URL=${{secrets.VITE_SITE_URL}}
 
 
   deploy:
