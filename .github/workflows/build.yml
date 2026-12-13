@@ -149,6 +149,7 @@ jobs:
   deploy:
     name: Deploy to VPS
     runs-on: ubuntu-latest
+    environment: MAILERLITE_API_KEY
     needs: [docker]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
 
@@ -172,6 +173,9 @@ jobs:
           EMAIL_USER: ${{ secrets.EMAIL_USER }}
           EMAIL_PASS: ${{ secrets.EMAIL_PASS }}
         run: |
+          if [ -z "$MAILERLITE_API_KEY" ]; then
+            echo "::warning::MAILERLITE_API_KEY is unavailable to this deploy step; deployment will rely on the VPS .env file."
+          fi
           printf '%s\n' \
             "$MAILERLITE_API_KEY" \
             "$MAILERLITE_GROUP_ID" \
@@ -210,4 +214,10 @@ jobs:
           ssh -i ~/.ssh/github_actions_cpn \
             "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}" \
             "cd /opt/cpn/CpnWebsiteProject && \
-             docker compose --env-file .env -f docker-compose.prod.yml ps"
+             docker compose --env-file .env -f docker-compose.prod.yml ps && \
+             if docker exec cpn-backend node -e 'process.exit(process.env.MAILERLITE_API_KEY ? 0 : 1)'; then \
+               echo 'MailerLite API key is present in backend container'; \
+             else \
+               echo 'Backend container is missing MAILERLITE_API_KEY' >&2; \
+               exit 1; \
+             fi"
