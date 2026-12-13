@@ -154,6 +154,8 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
 
     steps:
+      - uses: actions/checkout@v4
+
       - name: Configure SSH
         run: |
           mkdir -p ~/.ssh
@@ -175,7 +177,12 @@ jobs:
         run: |
           if [ -z "$MAILERLITE_API_KEY" ]; then
             echo "::warning::MAILERLITE_API_KEY is unavailable to this deploy step; deployment will rely on the VPS .env file."
+          else
+            echo "MAILERLITE_API_KEY is available to the deploy step."
           fi
+          scp -i ~/.ssh/github_actions_cpn \
+            docker-compose.prod.yml \
+            "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}:/opt/cpn/CpnWebsiteProject/docker-compose.prod.yml"
           printf '%s\n' \
             "$MAILERLITE_API_KEY" \
             "$MAILERLITE_GROUP_ID" \
