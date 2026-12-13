@@ -99,8 +99,15 @@ router.post('/subscribe', async (req, res) => {
       data: result.data,
     });
   } catch (error) {
-    console.error('Error subscribing to newsletter:', error);
-    res.status(502).json({ message: 'Failed to subscribe. Please try again.' });
+    const details = error.response?.data || error.message || 'Unknown subscription error';
+    console.error('Error subscribing to newsletter:', {
+      status: error.response?.status,
+      details,
+    });
+    res.status(502).json({
+      message: 'Failed to subscribe. Please try again.',
+      details,
+    });
   }
 });
 

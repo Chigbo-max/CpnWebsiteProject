@@ -32,7 +32,8 @@ const NewsLetter = () => {
       await subscribe(formData).unwrap();
       setSubmitStatus('success');
       setFormData({ name: '', email: '' });
-    } catch {
+    } catch (error) {
+      console.error('Newsletter subscription failed:', error);
       setSubmitStatus('error');
     }
   };

@@ -49,6 +49,37 @@ describe('Contact API', () => {
     });
   });
 
+  it('returns MailerLite response details when subscription fails', async () => {
+    const mailerLiteResponse = {
+      message: 'Invalid API key',
+      errors: { api_key: ['The API key is invalid.'] },
+    };
+    const error = new Error('Request failed with status code 401');
+    error.response = { status: 401, data: mailerLiteResponse };
+    subscribeToMailerLite.mockRejectedValueOnce(error);
+
+    const response = await request(app)
+      .post('/api/contact/subscribe')
+      .send({ email: 'taylor@example.com' });
+
+    expect(response.statusCode).toBe(502);
+    expect(response.body).toEqual({
+      message: 'Failed to subscribe. Please try again.',
+      details: mailerLiteResponse,
+    });
+  });
+
+  it('returns the error message when the subscription request has no provider response', async () => {
+    subscribeToMailerLite.mockRejectedValueOnce(new Error('MailerLite is not configured'));
+
+    const response = await request(app)
+      .post('/api/contact/subscribe')
+      .send({ email: 'taylor@example.com' });
+
+    expect(response.statusCode).toBe(502);
+    expect(response.body.details).toBe('MailerLite is not configured');
+  });
+
   it('sends support requests to the configured inbox without subscribing by default', async () => {
     const response = await request(app)
       .post('/api/contact/submit')
