@@ -56,7 +56,7 @@ const Contact = () => {
             transition={{ duration: 1, ease: "easeOut" }}
             className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-black text-white mb-8 drop-shadow-lg leading-tight mx-auto"
           >
-            <span className="text-accent-500">Contact</span> Us
+            <span className="text-accent-400">Contact</span> Us
           </motion.h1>
           <motion.p
             initial={{ x: "100vw", opacity: 0 }}
@@ -76,6 +76,12 @@ const Contact = () => {
               <div className="flex-1 bg-gray-50 p-8 rounded-xl shadow-lg">
                 <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-4">Get in Touch</h2>
                 <p className="mb-6 text-gray-700">Our support team will get back to you ASAP via email.</p>
+                <p className="mb-6 text-gray-700">
+                  You could also get through to us by sending an email to{' '}
+                  <a href="mailto:cprofessionalsnetwork@gmail.com" className="font-semibold underline">
+                    cprofessionalsnetwork@gmail.com
+                  </a>.
+                </p>
                 
                 {/* Status Messages */}
                 {submitStatus === 'success' && (

@@ -9,6 +9,14 @@ const podcastUrl = import.meta.env.VITE_CPN_PODCAST;
 const youtubeUrl = import.meta.env.VITE_YOUTUBE_LINK;
 
 const resourceItems = [
+  ...(youtubeUrl ? [{
+    type: 'Video Podcast',
+    title: 'CPN Video Podcast',
+    description: 'Watch CPN video conversations about faith, work and professional life.',
+    url: youtubeUrl,
+    image: podcastArtwork,
+    imageAlt: 'CPN podcast artwork',
+  }] : []),
   {
     type: 'Audio Podcast',
     title: 'CPN Podcast',
@@ -25,14 +33,6 @@ const resourceItems = [
     image: articleArtwork,
     imageAlt: 'Books on a shelf',
   },
-  ...(youtubeUrl ? [{
-    type: 'Video Podcast',
-    title: 'CPN Video Podcast',
-    description: 'Watch CPN video conversations about faith, work and professional life.',
-    url: youtubeUrl,
-    image: podcastArtwork,
-    imageAlt: 'CPN podcast artwork',
-  }] : []),
 ];
 
 const resourceTypes = ['All resources', 'Video Podcast', 'Audio Podcast', 'Articles', 'Bible Plans'];

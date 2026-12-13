@@ -1,12 +1,13 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, BookOpen, CalendarDays, Users } from 'lucide-react';
-import CpnHeroImage from '../../assets/cpn-home-hero.jpg';
+import CpnHeroImage from '../../assets/cpn-home-hero.jpeg';
 import podcastArtwork from '../../assets/cpnPodcast.png';
 import Features from '../../components/HomeAbout/Features';
 import HomeNewsletterSignup from '../../components/newLetter/HomeNewsletterSignup';
 import usePageMeta from '../../helpers/usePageMeta';
 
 const podcastUrl = import.meta.env.VITE_CPN_PODCAST;
+const youtubeUrl = import.meta.env.VITE_YOUTUBE_LINK;
 
 const offers = [
 	{
@@ -166,12 +167,16 @@ function Home() {
 							Listen in and take the conversation with you.
 						</p>
 						<div className="mt-7 flex flex-col gap-3 sm:flex-row">
-							<Link
-								to="/Resources/listen"
-								className="inline-flex min-h-12 items-center justify-center rounded-md bg-accent-400 px-6 py-3 font-semibold text-primary-900 hover:bg-accent-300"
-							>
-								Explore the Podcast
-							</Link>
+							{youtubeUrl && (
+								<a
+									href={youtubeUrl}
+									target="_blank"
+									rel="noreferrer"
+									className="inline-flex min-h-12 items-center justify-center rounded-md bg-accent-400 px-6 py-3 font-semibold text-primary-900 hover:bg-accent-300"
+								>
+									Watch on YouTube
+								</a>
+							)}
 							{podcastUrl && (
 								<a
 									href={podcastUrl}

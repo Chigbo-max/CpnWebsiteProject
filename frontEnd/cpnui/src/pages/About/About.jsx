@@ -1,21 +1,11 @@
 import React from "react";
 import { Target, Eye, Leaf, Users, HandHeart, Scale, User as UserTie, CheckCircle, Church } from 'lucide-react';
-import bgImage from "../../assets/cpnevent1.jpg";
+import bgImage from "../../assets/cpn-about-us.jpeg";
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import ceo from "../../assets/Hadassah.jpg";
-import commanager from "../../assets/Uju.jpg";
-import chigbo from "../../assets/chigbo.jpg"
 import JoinCommunityBanner from "../../components/JoinCommunityBanner";
 import usePageMeta from '../../helpers/usePageMeta';
 
-
-const team = [
-  { name: 'Hadassah', role: 'Convener', img: ceo },
-  { name: 'Uju', role: 'Community Manager', img: commanager },
-  { name: 'Chigbo', role: 'Software Engineer', img: chigbo },
-
-];
 
 const values = [
   { icon: <Leaf className="text-3xl mb-2 text-amber-400" />, label: 'God-honouring stewardship' },
@@ -142,11 +132,10 @@ function About() {
           <div>
             <h3 className="text-3xl font-extrabold text-white mb-6 flex items-center gap-3"><CheckCircle className="w-8 h-8 text-accent-400" /> Our Commitments</h3>
             <ol className="list-decimal list-inside text-lg text-gray-200 space-y-3 font-medium">
-              <li>Esteem the local church – we value and work to see it flourish.</li>
-              <li>Remain apolitical – we honor and submit to local authorities as those put in place by God.</li>
-              <li>Treat others with respect and dignity – we foster authentic relationships and respect all members.</li>
-              <li>Promote safe spaces for sharing, learning, and growth in faith and work.</li>
-              <li>Promote the common good of the Christian faith and act upon Christian values in the workplace</li>
+              <li>Working faithfully and diligently, stewarding what has been entrusted to us with purpose.</li>
+              <li>Pursuing excellence with integrity, holding ourselves to high standards in both action and outcome.</li>
+              <li>Leading authentically, with courage and humility, allowing our faith to shape our influence.</li>
+              <li>Collaborating generously, valuing the contribution of others and creating meaningful impact together.</li>
             </ol>
           </div>
           <div>

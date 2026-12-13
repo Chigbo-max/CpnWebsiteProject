@@ -79,7 +79,7 @@ function Events() {
             initial={{ x: "-100vw", opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
             transition={{ duration: 1, ease: "easeOut" }}
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-accent-500 mb-6"
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-accent-400 mb-6"
           >
             Let&apos;s Meet, Learn and Connect
           </motion.h1>
@@ -91,7 +91,7 @@ function Events() {
           >
             Discover opportunities to gather with Christian professionals, engage with relevant conversations and learn together about faith, work and leadership.
           </motion.p>
-          <a href="#upcoming-events" className="mt-3 inline-flex min-h-12 items-center justify-center rounded-md bg-accent-500 px-6 py-3 font-semibold text-primary-900 hover:bg-accent-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+          <a href="#upcoming-events" className="mt-3 inline-flex min-h-12 items-center justify-center rounded-md bg-accent-400 px-6 py-3 font-semibold text-primary-900 hover:bg-accent-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
             Explore Upcoming Events
           </a>
         </div>

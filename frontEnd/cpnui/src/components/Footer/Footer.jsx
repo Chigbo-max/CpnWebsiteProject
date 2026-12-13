@@ -61,7 +61,7 @@ function Footer() {
                                     <li key={idx}>
                                         <Link 
                                             to={link.path}
-                                            className="text-gray-300 hover:text-accent-500 transition-colors duration-200 block py-1"
+                                            className="text-gray-300 hover:text-accent-400 transition-colors duration-200 block py-1"
                                         >
                                             {link.title}
                                         </Link>
@@ -78,7 +78,7 @@ function Footer() {
                                     <li key={index}>
                                         <Link 
                                             to={resource.path}
-                                            className="text-gray-300 hover:text-accent-500 transition-colors duration-300 text-sm"
+                                            className="text-gray-300 hover:text-accent-400 transition-colors duration-300 text-sm"
                                         >
                                             {resource.title}
                                         </Link>
@@ -119,13 +119,13 @@ function Footer() {
                                 </p>
                             </div>
                             <div className="flex flex-wrap justify-center sm:justify-end gap-4 sm:gap-6 text-xs sm:text-sm">
-                                <Link to="/privacy" className="text-gray-400 hover:text-accent-500 transition-colors duration-300">
+                                <Link to="/privacy" className="text-gray-400 hover:text-accent-400 transition-colors duration-300">
                                     Privacy Policy
                                 </Link>
-                                <Link to="/terms" className="text-gray-400 hover:text-accent-500 transition-colors duration-300">
+                                <Link to="/terms" className="text-gray-400 hover:text-accent-400 transition-colors duration-300">
                                     Terms of Service
                                 </Link>
-                                <Link to="/contactUs" className="text-gray-400 hover:text-accent-500 transition-colors duration-300">
+                                <Link to="/contactUs" className="text-gray-400 hover:text-accent-400 transition-colors duration-300">
                                     Support
                                 </Link>
                             </div>

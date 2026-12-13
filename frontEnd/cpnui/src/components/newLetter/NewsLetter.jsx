@@ -103,9 +103,9 @@ const NewsLetter = () => {
         <button 
           type="submit"
           disabled={isLoading}
-          className={`w-full px-6 py-3 rounded-lg font-bold cursor-pointer transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-accent-500 focus:ring-opacity-50 disabled:opacity-50 disabled:cursor-not-allowed ${
+          className={`w-full px-6 py-3 rounded-lg font-bold cursor-pointer transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-accent-400 focus:ring-opacity-50 disabled:opacity-50 disabled:cursor-not-allowed ${
             theme === "dark" 
-              ? "bg-accent-600 hover:bg-accent-700 text-white" 
+              ? "bg-accent-400 hover:bg-accent-700 text-white" 
               : "bg-gray-900 hover:bg-accent-600 text-white"
           }`}
         >
@@ -119,9 +119,9 @@ const NewsLetter = () => {
       </form>
       <button 
         onClick={() => setTheme(theme === "light" ? "dark" : "light")} 
-        className={`mt-6 px-6 py-3 rounded-lg font-medium cursor-pointer transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-accent-500 focus:ring-opacity-50 mx-auto block ${
+        className={`mt-6 px-6 py-3 rounded-lg font-medium cursor-pointer transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-accent-400 focus:ring-opacity-50 mx-auto block ${
           theme === "dark" 
-            ? "bg-accent-600 hover:bg-accent-700 text-white" 
+            ? "bg-accent-400 hover:bg-accent-700 text-white" 
             : "bg-gray-900 hover:bg-accent-600 text-white"
         }`}
       >
