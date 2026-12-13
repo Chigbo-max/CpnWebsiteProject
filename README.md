@@ -50,8 +50,7 @@ Set your secrets (DB, JWT, Cloudinary, email, etc.)
 
 The backend newsletter and support forms use these server-side settings:
 - `MAILERLITE_API_KEY` (required) and `MAILERLITE_GROUP_ID` (optional)
-- `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, and `SMTP_PASS` (SMTP settings; `EMAIL_USER` and `EMAIL_PASS` remain supported)
-- `EMAIL_USER` (recipient for contact inquiries) and `EMAIL_PASS` (SMTP authentication fallback)
+- `EMAIL_USER` (Gmail account used as sender and contact inquiry recipient) and `EMAIL_PASS` (Google app password). Gmail uses `smtp.gmail.com:587` with STARTTLS; the visitor's address is used as `Reply-To`.
 
 Keep these values in the backend deployment environment. Never expose them through `VITE_*` frontend variables.
 
@@ -95,7 +94,7 @@ Deployment
 CI/CD:
 GitHub Actions runs lint/tests and builds/pushes Docker images on main branch.
 Production:
-Set the runtime environment variables in GitHub Actions secrets or the VPS `.env` file. For each of `MAILERLITE_API_KEY`, `MAILERLITE_GROUP_ID`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_USER`, and `EMAIL_PASS`, the production workflow uses a non-empty GitHub Actions secret when available; otherwise, Compose reads that value from the VPS `.env` file. Redeploy after changing these secrets.
+Set the runtime environment variables in GitHub Actions secrets or the VPS `.env` file. For each of `MAILERLITE_API_KEY`, `MAILERLITE_GROUP_ID`, `EMAIL_USER`, and `EMAIL_PASS`, the production workflow uses a non-empty GitHub Actions secret when available; otherwise, Compose reads that value from the VPS `.env` file. Redeploy after changing these secrets.
 
 
 Key Endpoints

@@ -1,24 +1,19 @@
 const nodemailer = require('nodemailer');
 
 async function createMailer() {
-  const host = process.env.SMTP_HOST || 'smtp.gmail.com';
-  const port = Number(process.env.SMTP_PORT || 587);
-  const secure = process.env.SMTP_SECURE
-    ? process.env.SMTP_SECURE === 'true'
-    : port === 465;
   const transporter = nodemailer.createTransport({
-    host,
-    port,
-    secure,
+    host: 'smtp.gmail.com',
+    port: 587,
+    secure: false,
     auth: {
-      user: process.env.SMTP_USER || process.env.EMAIL_USER,
-      pass: process.env.SMTP_PASS || process.env.EMAIL_PASS,
+      user: process.env.EMAIL_USER?.trim(),
+      pass: process.env.EMAIL_PASS?.replace(/\s+/g, ''),
     },
   });
 
   if (process.env.NODE_ENV !== 'test') {
     await transporter.verify();
-    console.log(`Mailer connected via ${secure ? 'SSL' : 'STARTTLS'} (${port}).`);
+    console.log('Mailer connected to Gmail via STARTTLS (587).');
   }
 
   return transporter;

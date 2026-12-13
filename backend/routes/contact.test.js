@@ -91,6 +91,7 @@ describe('Contact API', () => {
 
     expect(response.statusCode).toBe(201);
     expect(mockSendMail).toHaveBeenCalledWith(expect.objectContaining({
+      from: 'CPN Website Support <support@example.com>',
       to: 'support@example.com',
       replyTo: 'taylor@example.com',
       subject: 'Support Request from Taylor Visitor',
@@ -99,7 +100,7 @@ describe('Contact API', () => {
     expect(subscribeToMailerLite).not.toHaveBeenCalled();
   });
 
-  it('sends contact inquiries from the visitor to EMAIL_USER', async () => {
+  it('sends from and to EMAIL_USER and replies to the visitor', async () => {
     process.env.EMAIL_USER = 'mailer-account@example.com';
 
     const response = await request(app)
@@ -112,7 +113,7 @@ describe('Contact API', () => {
 
     expect(response.statusCode).toBe(201);
     expect(mockSendMail).toHaveBeenCalledWith(expect.objectContaining({
-      from: 'taylor@example.com',
+      from: 'CPN Website Support <mailer-account@example.com>',
       to: 'mailer-account@example.com',
       replyTo: 'taylor@example.com',
     }));
