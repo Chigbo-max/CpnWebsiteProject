@@ -95,7 +95,7 @@ Deployment
 CI/CD:
 GitHub Actions runs lint/tests and builds/pushes Docker images on main branch.
 Production:
-Set all environment variables in your deployment environment or Docker secrets.
+Set the runtime environment variables in GitHub Actions secrets or the VPS `.env` file. For each of `MAILERLITE_API_KEY`, `MAILERLITE_GROUP_ID`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_USER`, and `EMAIL_PASS`, the production workflow uses a non-empty GitHub Actions secret when available; otherwise, Compose reads that value from the VPS `.env` file. Redeploy after changing these secrets.
 
 
 Key Endpoints

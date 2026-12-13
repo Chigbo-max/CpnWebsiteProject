@@ -161,14 +161,49 @@ jobs:
           ssh-keyscan -H "${{ secrets.VPS_HOST }}" >> ~/.ssh/known_hosts
 
       - name: Deploy to VPS
+        env:
+          MAILERLITE_API_KEY: ${{ secrets.MAILERLITE_API_KEY }}
+          MAILERLITE_GROUP_ID: ${{ secrets.MAILERLITE_GROUP_ID }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_SECURE: ${{ secrets.SMTP_SECURE }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          EMAIL_USER: ${{ secrets.EMAIL_USER }}
+          EMAIL_PASS: ${{ secrets.EMAIL_PASS }}
         run: |
-          ssh -i ~/.ssh/github_actions_cpn \
+          printf '%s\n' \
+            "$MAILERLITE_API_KEY" \
+            "$MAILERLITE_GROUP_ID" \
+            "$SMTP_HOST" \
+            "$SMTP_PORT" \
+            "$SMTP_SECURE" \
+            "$SMTP_USER" \
+            "$SMTP_PASS" \
+            "$EMAIL_USER" \
+            "$EMAIL_PASS" | ssh -i ~/.ssh/github_actions_cpn \
             "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}" \
-            "cd /opt/cpn/CpnWebsiteProject && \
-             DOCKERHUB_USERNAME='${{ secrets.DOCKERHUB_USERNAME }}' \
-             docker compose --env-file .env -f docker-compose.prod.yml pull backend frontend && \
-             DOCKERHUB_USERNAME='${{ secrets.DOCKERHUB_USERNAME }}' \
-             docker compose --env-file .env -f docker-compose.prod.yml up -d --no-build backend frontend"
+            'cd /opt/cpn/CpnWebsiteProject || exit 1
+             IFS= read -r MAILERLITE_API_KEY || exit 1
+             IFS= read -r MAILERLITE_GROUP_ID || exit 1
+             IFS= read -r SMTP_HOST || exit 1
+             IFS= read -r SMTP_PORT || exit 1
+             IFS= read -r SMTP_SECURE || exit 1
+             IFS= read -r SMTP_USER || exit 1
+             IFS= read -r SMTP_PASS || exit 1
+             IFS= read -r EMAIL_USER || exit 1
+             IFS= read -r EMAIL_PASS || exit 1
+             if [ -n "$MAILERLITE_API_KEY" ]; then export MAILERLITE_API_KEY; fi
+             if [ -n "$MAILERLITE_GROUP_ID" ]; then export MAILERLITE_GROUP_ID; fi
+             if [ -n "$SMTP_HOST" ]; then export SMTP_HOST; fi
+             if [ -n "$SMTP_PORT" ]; then export SMTP_PORT; fi
+             if [ -n "$SMTP_SECURE" ]; then export SMTP_SECURE; fi
+             if [ -n "$SMTP_USER" ]; then export SMTP_USER; fi
+             if [ -n "$SMTP_PASS" ]; then export SMTP_PASS; fi
+             if [ -n "$EMAIL_USER" ]; then export EMAIL_USER; fi
+             if [ -n "$EMAIL_PASS" ]; then export EMAIL_PASS; fi
+             DOCKERHUB_USERNAME="${{ secrets.DOCKERHUB_USERNAME }}" docker compose --env-file .env -f docker-compose.prod.yml pull backend frontend &&
+             DOCKERHUB_USERNAME="${{ secrets.DOCKERHUB_USERNAME }}" docker compose --env-file .env -f docker-compose.prod.yml up -d --no-build backend frontend'
 
       - name: Verify deployment
         run: |
