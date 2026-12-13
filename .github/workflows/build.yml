@@ -170,6 +170,11 @@ jobs:
           EMAIL_USER: ${{ secrets.EMAIL_USER }}
           EMAIL_PASS: ${{ secrets.EMAIL_PASS }}
         run: |
+          if [ -z "$EMAIL_USER" ] || [ -z "$EMAIL_PASS" ]; then
+            echo "::error::EMAIL_USER and EMAIL_PASS must be available to the deploy job's GitHub Environment."
+            exit 1
+          fi
+          echo "Gmail credentials are available to the deploy job."
           if [ -z "$MAILERLITE_API_KEY" ]; then
             echo "::warning::MAILERLITE_API_KEY is unavailable to this deploy step; deployment will rely on the VPS .env file."
           else
@@ -207,4 +212,5 @@ jobs:
              else \
                echo 'Backend container is missing MAILERLITE_API_KEY' >&2; \
                exit 1; \
-             fi"
+             fi && \
+             docker exec cpn-backend node -e 'require(\"./config/mailer\").createMailer().then(() => { console.log(\"Gmail SMTP authentication verified\"); process.exit(0); }).catch((error) => { console.error(\"Gmail SMTP verification failed:\", error.message); process.exit(1); })'"

@@ -39,7 +39,7 @@ router.post('/submit', async (req, res) => {
     }
 
     await mailer.sendMail({
-       from: `CPN Website Support <${recipient}>`,
+      from: `CPN Website Support <${recipient}>`,
       to: recipient,
       replyTo: email,
       subject: `Support Request from ${name || email}`,
