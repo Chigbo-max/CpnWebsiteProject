@@ -1,5 +1,7 @@
 const mongoose = require('mongoose');
 
+jest.setTimeout(30000);
+
 // Ensure required envs for tests have safe defaults
 process.env.NODE_ENV = 'test';
 process.env.MONGODB_URI_DEV = process.env.MONGODB_URI_DEV || 'mongodb://localhost:27017/cpn_test';
@@ -9,9 +11,6 @@ process.env.SUPERADMIN_PASSWORD = process.env.SUPERADMIN_PASSWORD || 'password';
 process.env.SUPERADMIN_EMAIL = process.env.SUPERADMIN_EMAIL || 'uju@example.com';
 
 beforeAll(async () => {
-  // Increase timeout for CI cold starts
-  jest.setTimeout(30000);
-  
   // Only connect if not already connected
   if (mongoose.connection.readyState === 0) {
     await mongoose.connect(process.env.MONGODB_URI_DEV);
