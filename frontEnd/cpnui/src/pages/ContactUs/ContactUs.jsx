@@ -32,7 +32,8 @@ const Contact = () => {
       const response = await submitContact(formData).unwrap();
       setSubmitStatus(response.newsletterSubscription === 'failed' ? 'partial' : 'success');
       setFormData({ name: '', email: '', message: '', subscribeToNewsletter: false });
-    } catch {
+    } catch (error) {
+      console.error('Contact form submission failed:', error);
       setSubmitStatus('error');
     }
   };

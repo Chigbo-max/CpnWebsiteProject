@@ -99,7 +99,7 @@ describe('Contact API', () => {
     expect(subscribeToMailerLite).not.toHaveBeenCalled();
   });
 
-  it('sends contact inquiries to the configured MailerLite account inbox', async () => {
+  it('sends contact inquiries from the visitor to EMAIL_USER', async () => {
     process.env.EMAIL_USER = 'mailer-account@example.com';
 
     const response = await request(app)
@@ -112,8 +112,41 @@ describe('Contact API', () => {
 
     expect(response.statusCode).toBe(201);
     expect(mockSendMail).toHaveBeenCalledWith(expect.objectContaining({
+      from: 'taylor@example.com',
       to: 'mailer-account@example.com',
+      replyTo: 'taylor@example.com',
     }));
+  });
+
+  it('reports a clear error when EMAIL_USER is not configured', async () => {
+    delete process.env.EMAIL_USER;
+
+    const response = await request(app)
+      .post('/api/contact/submit')
+      .send({
+        name: 'Taylor Visitor',
+        email: 'taylor@example.com',
+        message: 'Please help me.',
+      });
+
+    expect(response.statusCode).toBe(500);
+    expect(response.body.details).toBe('Support email is not configured');
+    expect(mockSendMail).not.toHaveBeenCalled();
+  });
+
+  it('returns the failure message when contact submission fails', async () => {
+    mockSubmitContactForm.mockRejectedValueOnce(new Error('Database unavailable'));
+
+    const response = await request(app)
+      .post('/api/contact/submit')
+      .send({
+        name: 'Taylor Visitor',
+        email: 'taylor@example.com',
+        message: 'Please help me.',
+      });
+
+    expect(response.statusCode).toBe(500);
+    expect(response.body.details).toBe('Database unavailable');
   });
 
   it('subscribes support request senders only when they opt in', async () => {

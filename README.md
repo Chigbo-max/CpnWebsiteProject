@@ -51,7 +51,7 @@ Set your secrets (DB, JWT, Cloudinary, email, etc.)
 The backend newsletter and support forms use these server-side settings:
 - `MAILERLITE_API_KEY` (required) and `MAILERLITE_GROUP_ID` (optional)
 - `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, and `SMTP_PASS` (SMTP settings; `EMAIL_USER` and `EMAIL_PASS` remain supported)
-- `MAILERLITE_INBOX_EMAIL` (inquiry notification recipient; set this to the MailerLite account email inbox), `SUPPORT_EMAIL` (fallback recipient; defaults to the configured SMTP user), and optional `SUPPORT_FROM_EMAIL`
+- `EMAIL_USER` (recipient for contact inquiries) and `EMAIL_PASS` (SMTP authentication fallback)
 
 Keep these values in the backend deployment environment. Never expose them through `VITE_*` frontend variables.
 

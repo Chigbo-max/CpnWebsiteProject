@@ -32,15 +32,14 @@ router.post('/submit', async (req, res) => {
   try {
     const inquiry = await contactService.submitContactForm({ name, email, message });
     const mailer = await getMailer();
-    const sender = process.env.EMAIL_USER;
-    const recipient = sender;
+    const recipient = process.env.EMAIL_USER;
 
-    if (!sender || !recipient) {
+    if (!recipient) {
       throw new Error('Support email is not configured');
     }
 
     await mailer.sendMail({
-      from: `CPN Website Support <${sender}>`,
+      from: email,
       to: recipient,
       replyTo: email,
       subject: `Support Request from ${name || email}`,
@@ -74,7 +73,10 @@ router.post('/submit', async (req, res) => {
   } catch (error) {
     console.error('Error submitting contact form:', error);
     const status = error.message === 'All fields are required' ? 400 : 500;
-    res.status(status).json({ message: 'Could not process your request.' });
+    res.status(status).json({
+      message: 'Could not process your request.',
+      details: error.message || 'Unknown contact submission error',
+    });
   }
 });
 
