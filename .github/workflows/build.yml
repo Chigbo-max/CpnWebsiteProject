@@ -149,7 +149,6 @@ jobs:
   deploy:
     name: Deploy to VPS
     runs-on: ubuntu-latest
-    environment: MAILERLITE_API_KEY
     needs: [docker]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
 
@@ -171,7 +170,7 @@ jobs:
           EMAIL_PASS: ${{ secrets.EMAIL_PASS }}
         run: |
           if [ -z "$EMAIL_USER" ] || [ -z "$EMAIL_PASS" ]; then
-            echo "::error::EMAIL_USER and EMAIL_PASS must be available to the deploy job's GitHub Environment."
+            echo "::error::EMAIL_USER and EMAIL_PASS must be set in repository secrets."
             exit 1
           fi
           echo "Gmail credentials are available to the deploy job."
