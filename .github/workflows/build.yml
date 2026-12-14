@@ -182,6 +182,12 @@ jobs:
           scp -i ~/.ssh/github_actions_cpn \
             docker-compose.prod.yml \
             "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}:/opt/cpn/CpnWebsiteProject/docker-compose.prod.yml"
+          
+          MAILERLITE_API_KEY=$(printf '%s' "$MAILERLITE_API_KEY" | tr -d '\r\n')
+          MAILERLITE_GROUP_ID=$(printf '%s' "$MAILERLITE_GROUP_ID" | tr -d '\r\n')
+          EMAIL_USER=$(printf '%s' "$EMAIL_USER" | tr -d '\r\n')
+          EMAIL_PASS=$(printf '%s' "$EMAIL_PASS" | tr -d '\r\n')
+
           printf '%s\n' \
             "$MAILERLITE_API_KEY" \
             "$MAILERLITE_GROUP_ID" \
