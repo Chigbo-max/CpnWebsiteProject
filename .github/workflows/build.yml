@@ -202,6 +202,8 @@ jobs:
 
       - name: Check email values
         run: |
+          echo "EMAIL_PASS length from GitHub: ${#EMAIL_PASS}"
+          echo "EMAIL_USER length from GitHub: ${#EMAIL_USER}"
           ssh -i ~/.ssh/github_actions_cpn \
             "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}" \
             "docker exec cpn-backend node -e 'const u = (process.env.EMAIL_USER || \"\").trim(); const p = (process.env.EMAIL_PASS || \"\").replace(/\s+/g, \"\"); console.log(\"user length:\", u.length, \"| gmail:\", u.endsWith(\"@gmail.com\"), \"| pass length:\", p.length, \"| letters only:\", /^[a-z]+$/.test(p))'"
