@@ -28,7 +28,6 @@ afterAll(async () => {
 });
 
 afterEach(async () => {
-  // Clear DB between tests
   const collections = mongoose.connection.collections;
   for (const key in collections) {
     try {
