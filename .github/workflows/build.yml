@@ -200,6 +200,12 @@ jobs:
              DOCKERHUB_USERNAME="${{ secrets.DOCKERHUB_USERNAME }}" docker compose --env-file .env -f docker-compose.prod.yml pull backend frontend &&
              DOCKERHUB_USERNAME="${{ secrets.DOCKERHUB_USERNAME }}" docker compose --env-file .env -f docker-compose.prod.yml up -d --no-build backend frontend'
 
+      - name: Check email values
+        run: |
+          ssh -i ~/.ssh/github_actions_cpn \
+            "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}" \
+            "docker exec cpn-backend node -e 'const u = (process.env.EMAIL_USER || \"\").trim(); const p = (process.env.EMAIL_PASS || \"\").replace(/\s+/g, \"\"); console.log(\"user length:\", u.length, \"| gmail:\", u.endsWith(\"@gmail.com\"), \"| pass length:\", p.length, \"| letters only:\", /^[a-z]+$/.test(p))'"
+
       - name: Verify deployment
         run: |
           ssh -i ~/.ssh/github_actions_cpn \
