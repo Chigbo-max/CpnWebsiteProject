@@ -2,7 +2,6 @@ const mongoose = require('mongoose');
 
 jest.setTimeout(30000);
 
-// Ensure required envs for tests have safe defaults
 process.env.NODE_ENV = 'test';
 process.env.MONGODB_URI_DEV = process.env.MONGODB_URI_DEV || 'mongodb://localhost:27017/cpn_test';
 process.env.JWT_SECRET = process.env.JWT_SECRET || 'test-secret';
